@@ -31,6 +31,109 @@ namespace ModuloAdicional
 			this.PanelConfiguracion.Resize += delegate { this.OrdenarMenuSuperior(); };
 			Theme.Apply(this);
 			this.Text = "MantenimientoV";
+			this.ConstruirSidebar();
+		}
+
+		private bool _sidebarBuilt;
+		private void ConstruirSidebar()
+		{
+			try
+			{
+				// Marcar al INICIO: cualquier Resize durante la construcción dispara OrdenarMenuSuperior,
+				// que debe salir temprano para no re-colorear ni re-dimensionar los botones.
+				this._sidebarBuilt = true;
+				System.Windows.Forms.Panel side = new System.Windows.Forms.Panel();
+				side.Dock = System.Windows.Forms.DockStyle.Left;
+				side.Width = 256;
+				side.BackColor = Theme.Panel;
+
+				System.Windows.Forms.Panel header = new System.Windows.Forms.Panel();
+				header.Dock = System.Windows.Forms.DockStyle.Top; header.Height = 66; header.BackColor = Theme.Panel;
+				System.Windows.Forms.Label logo = new System.Windows.Forms.Label();
+				logo.Text = "M"; logo.Size = new System.Drawing.Size(38, 38); logo.Location = new System.Drawing.Point(16, 15);
+				logo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+				logo.Font = new System.Drawing.Font(Theme.Fuente, 15f, System.Drawing.FontStyle.Bold);
+				logo.ForeColor = System.Drawing.Color.White; logo.BackColor = Theme.Acento;
+				System.Windows.Forms.Label nom = new System.Windows.Forms.Label();
+				nom.Text = "MantenimientoV"; nom.AutoSize = true; nom.Location = new System.Drawing.Point(64, 17);
+				nom.Font = new System.Drawing.Font(Theme.Fuente, 12f, System.Drawing.FontStyle.Bold);
+				nom.ForeColor = Theme.Texto; nom.BackColor = System.Drawing.Color.Transparent;
+				System.Windows.Forms.Label sub = new System.Windows.Forms.Label();
+				sub.Text = "SoftRestaurant 12"; sub.AutoSize = true; sub.Location = new System.Drawing.Point(65, 39);
+				sub.Font = new System.Drawing.Font(Theme.Fuente, 8.25f); sub.ForeColor = Theme.Muted; sub.BackColor = System.Drawing.Color.Transparent;
+				header.Controls.Add(logo); header.Controls.Add(nom); header.Controls.Add(sub);
+
+				System.Windows.Forms.FlowLayoutPanel flow = new System.Windows.Forms.FlowLayoutPanel();
+				flow.Dock = System.Windows.Forms.DockStyle.Fill; flow.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+				flow.WrapContents = false; flow.AutoScroll = true; flow.BackColor = Theme.Panel;
+				flow.Padding = new System.Windows.Forms.Padding(10, 4, 10, 12);
+
+				System.Action<string> grupo = delegate(string txt)
+				{
+					System.Windows.Forms.Label l = new System.Windows.Forms.Label();
+					l.Text = txt.ToUpperInvariant(); l.AutoSize = false; l.Width = 230; l.Height = 26;
+					l.TextAlign = System.Drawing.ContentAlignment.BottomLeft; l.Padding = new System.Windows.Forms.Padding(8, 0, 0, 4);
+					l.Font = new System.Drawing.Font(Theme.Fuente, 8f, System.Drawing.FontStyle.Bold);
+					l.ForeColor = Theme.Muted; l.BackColor = System.Drawing.Color.Transparent;
+					l.Margin = new System.Windows.Forms.Padding(0, 8, 0, 2);
+					flow.Controls.Add(l);
+				};
+				System.Action<System.Windows.Forms.Button, bool> nav = delegate(System.Windows.Forms.Button b, bool peligro)
+				{
+					if (b == null) { return; }
+					string t = (b.Text ?? "").Replace("\r", " ").Replace("\n", " ").Trim();
+					while (t.Contains("  ")) { t = t.Replace("  ", " "); }
+					b.Text = t;
+					b.Dock = System.Windows.Forms.DockStyle.None;
+					b.Anchor = System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Top;
+					b.AutoSize = false; b.AutoEllipsis = false; b.Width = 230; b.Height = 42; b.Margin = new System.Windows.Forms.Padding(0, 1, 0, 1);
+					b.FlatStyle = System.Windows.Forms.FlatStyle.Flat; b.FlatAppearance.BorderSize = 0;
+					b.Cursor = System.Windows.Forms.Cursors.Hand;
+					b.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+					b.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+					b.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
+					b.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+					b.Font = new System.Drawing.Font(Theme.Fuente, 10f, peligro ? System.Drawing.FontStyle.Bold : System.Drawing.FontStyle.Regular);
+					b.UseVisualStyleBackColor = false; b.BackColor = Theme.Panel;
+					b.ForeColor = peligro ? Theme.Peligro : Theme.Texto;
+					b.FlatAppearance.MouseOverBackColor = Theme.Panel3;
+					b.Visible = true;
+					flow.Controls.Add(b);
+				};
+
+				grupo("Operación");
+				nav(this.BtnModificar1Ticket, false);
+				nav(this.BtnModificarTurnos, false);
+				nav(this.btnEliminacionMasiva, true);
+				nav(this.btnEliminarProductos, true);
+				nav(this.btnRemplazarProductos, false);
+				nav(this.btnEliminaYRemplaza, false);
+				nav(this.btnReImprimirTickets, false);
+				nav(this.BtnReportes, false);
+				nav(this.BtnBitacora, false);
+				nav(this.btnPanico, true);
+				grupo("Configuración");
+				nav(this.btnEmpresa, false);
+				nav(this.Parametros, false);
+				nav(this.btnTablas, false);
+				nav(this.btnUsuariosyPerfiles, false);
+				nav(this.btnEmail, false);
+				nav(this.BtnAutoFactura, false);
+				nav(this.BtnLicencia, false);
+				nav(this.BtnRespaldar, false);
+				grupo("Sesión");
+				nav(this.btnSalir, true);
+
+				side.Controls.Add(flow);
+				side.Controls.Add(header);
+				this.Controls.Add(side);
+				side.BringToFront();
+
+				this.PanelMenuModulo.Visible = false;
+				this.PanelConfiguracion.Visible = false;
+				try { this.mainMenu.Visible = false; } catch { }
+			}
+			catch { }
 		}
 
 		internal static void Trace(string s)
@@ -56,6 +159,7 @@ namespace ModuloAdicional
 		}
 		private void OrdenarMenuSuperior()
 		{
+			if (this._sidebarBuilt) { return; }
 			Control[] fila1 = new Control[] { this.BtnModificar1Ticket, this.btnEliminacionMasiva, this.btnEliminarProductos, this.btnRemplazarProductos, this.btnEliminaYRemplaza, this.BtnModificarTurnos, this.btnReImprimirTickets, this.BtnReportes, this.btnPanico, this.BtnBitacora, this.btnConfiguracion, this.BtnRespaldar, this.btnSalir };
 			int ancho1 = Math.Max(70, (this.PanelMenuModulo.ClientSize.Width - 4) / fila1.Length);
 			int x = 2;
