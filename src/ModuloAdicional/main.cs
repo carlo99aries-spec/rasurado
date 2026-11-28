@@ -35,6 +35,23 @@ namespace ModuloAdicional
 		}
 
 		private bool _sidebarBuilt;
+		private System.Collections.Generic.List<System.Windows.Forms.Button> _navBtns = new System.Collections.Generic.List<System.Windows.Forms.Button>();
+		private System.Collections.Generic.HashSet<System.Windows.Forms.Button> _navDanger = new System.Collections.Generic.HashSet<System.Windows.Forms.Button>();
+
+		private void MarcarActivo(System.Windows.Forms.Button activo)
+		{
+			try
+			{
+				foreach (System.Windows.Forms.Button b in this._navBtns)
+				{
+					bool dang = this._navDanger.Contains(b);
+					b.BackColor = (b == activo) ? Theme.AcentoSoft : Theme.Panel;
+					b.ForeColor = dang ? Theme.Peligro : Theme.Texto;
+				}
+			}
+			catch { }
+		}
+
 		private void ConstruirSidebar()
 		{
 			try
@@ -98,6 +115,9 @@ namespace ModuloAdicional
 					b.ForeColor = peligro ? Theme.Peligro : Theme.Texto;
 					b.FlatAppearance.MouseOverBackColor = Theme.Panel3;
 					b.Visible = true;
+					this._navBtns.Add(b);
+					if (peligro) { this._navDanger.Add(b); }
+					b.Click += delegate { this.MarcarActivo(b); };
 					flow.Controls.Add(b);
 				};
 

@@ -24,6 +24,7 @@ namespace ModuloAdicional
 		// --- Marca y semánticos ---
 		public static readonly Color Acento = Color.FromArgb(139, 108, 255);  // #8B6CFF
 		public static readonly Color AcentoHover = Color.FromArgb(120, 87, 245);
+		public static readonly Color AcentoSoft = Color.FromArgb(32, 25, 54); // selección en el menú
 		public static readonly Color Peligro = Color.FromArgb(251, 91, 107);  // #FB5B6B
 		public static readonly Color PeligroHover = Color.FromArgb(226, 59, 77);
 		public static readonly Color Advertencia = Color.FromArgb(246, 178, 86);
