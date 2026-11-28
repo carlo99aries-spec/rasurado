@@ -13,6 +13,11 @@ error.log
 # Archivos de configuración de cliente (CONTIENEN CREDENCIALES — nunca versionar)
 d_*.txt
 
+# Scripts con credenciales de acceso (nunca versionar/subir al remoto)
+reiniciar-credenciales.sql
+docs/reiniciar-credenciales.sql
+tema.ini
+
 # Secretos del panel de licencias
 *.pem
 !src/PanelLicencias/lic_public.pem
