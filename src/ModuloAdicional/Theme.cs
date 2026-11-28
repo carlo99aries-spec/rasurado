@@ -46,8 +46,60 @@ namespace ModuloAdicional
 				}
 				if (_ico != null) { f.Icon = _ico; }
 				foreach (Control c in f.Controls) { Aplicar(c, 0, limpiarImagenes); }
+				CablearTeclado(f);
 			}
 			catch { }
+		}
+
+		// Tamaño mínimo legible para el texto de trabajo (datos).
+		private static Font Minimo(Font actual, float min)
+		{
+			try
+			{
+				if (actual == null) { return new Font(Fuente, min, FontStyle.Regular); }
+				if (actual.Size < min) { return new Font(Fuente, min, actual.Style, actual.Unit); }
+			}
+			catch { }
+			return actual;
+		}
+
+		// Enter = acción primaria, Esc = cancelar/cerrar, foco inicial en el primer campo.
+		private static void CablearTeclado(Form f)
+		{
+			try
+			{
+				if (f.IsMdiContainer || f.GetType().Name == "main") { return; }
+				f.KeyPreview = true;
+				IButtonControl aceptar = null, cancelar = null;
+				Control primerCampo = null;
+				BuscarControles(f, ref aceptar, ref cancelar, ref primerCampo);
+				if (aceptar != null && f.AcceptButton == null) { f.AcceptButton = aceptar; }
+				if (cancelar != null && f.CancelButton == null) { f.CancelButton = cancelar; }
+				if (primerCampo != null) { try { f.ActiveControl = primerCampo; } catch { } }
+			}
+			catch { }
+		}
+
+		private static void BuscarControles(Control cont, ref IButtonControl aceptar, ref IButtonControl cancelar, ref Control primerCampo)
+		{
+			foreach (Control c in cont.Controls)
+			{
+				try
+				{
+					if (c is Button && c.Visible && c.Enabled)
+					{
+						string s = (c.Text ?? string.Empty).ToLowerInvariant();
+						if (cancelar == null && (s.Contains("cancel") || s.Contains("cerrar") || s.Contains("regresar") || s.Contains("volver") || s.Contains("salir")))
+						{ cancelar = (IButtonControl)c; }
+						else if (aceptar == null && (s.Contains("aceptar") || s.Contains("guardar") || s.Contains("aplicar") || s.Contains("entrar") || s.Contains("continuar") || s.Contains("agregar")))
+						{ aceptar = (IButtonControl)c; }
+					}
+					if (primerCampo == null && c.Visible && c.Enabled && c.TabStop && (c is TextBox || c is ComboBox || c is MaskedTextBox || c is NumericUpDown))
+					{ primerCampo = c; }
+				}
+				catch { }
+				if (c.Controls.Count > 0) { BuscarControles(c, ref aceptar, ref cancelar, ref primerCampo); }
+			}
 		}
 
 		// Cambia la familia a Segoe UI conservando tamaño y estilo. No toca fuentes de icono.
@@ -103,6 +155,7 @@ namespace ModuloAdicional
 				{
 					c.BackColor = Color.White;
 					c.ForeColor = Texto;
+					c.Font = Minimo(c.Font, 9.75f);
 				}
 				else if (c is DataGridView)
 				{
@@ -115,6 +168,7 @@ namespace ModuloAdicional
 					d.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
 					d.DefaultCellStyle.BackColor = Color.White;
 					d.DefaultCellStyle.ForeColor = Texto;
+					d.DefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Regular);
 					d.DefaultCellStyle.SelectionBackColor = Acento;
 					d.DefaultCellStyle.SelectionForeColor = Color.White;
 					d.DefaultCellStyle.Padding = new Padding(4, 2, 4, 2);

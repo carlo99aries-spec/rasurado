@@ -59,12 +59,6 @@
     <Compile Include="Conn_Local.cs" />
     <Compile Include="Customers.cs" />
     <Compile Include="DBApiJC.cs" />
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormListadoFormasDePago.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -209,12 +203,6 @@
     <Compile Include="frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmModificarTicket.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmModificarTicket.Designer.cs">
-      <DependentUpon>FrmModificarTicket.cs</DependentUpon>
-    </Compile>
     <Compile Include="frmParametros.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -331,9 +319,6 @@
     <Compile Include="Tools.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="FormListadoFormasDePago.resx">
       <DependentUpon>FormListadoFormasDePago.cs</DependentUpon>
     </EmbeddedResource>
@@ -405,9 +390,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmModificarTicket.resx">
-      <DependentUpon>FrmModificarTicket.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmParametros.resx">
       <DependentUpon>frmParametros.cs</DependentUpon>

@@ -181,30 +181,6 @@ namespace ModuloAdicional.My
 				return base.ToString();
 			}
 
-			// Token: 0x17000877 RID: 2167
-			// (get) Token: 0x06001482 RID: 5250 RVA: 0x0000C26C File Offset: 0x0000A66C
-			// (set) Token: 0x060014A9 RID: 5289 RVA: 0x0000C689 File Offset: 0x0000AA89
-			public Form1 Form1
-			{
-				[DebuggerHidden]
-				get
-				{
-					this.m_Form1 = MyProject.MyForms.Create__Instance__<Form1>(this.m_Form1);
-					return this.m_Form1;
-				}
-				[DebuggerHidden]
-				set
-				{
-					if (value != this.m_Form1)
-					{
-						if (value != null)
-						{
-							throw new ArgumentException("Property can only be set to Nothing");
-						}
-						this.Dispose__Instance__<Form1>(ref this.m_Form1);
-					}
-				}
-			}
 
 			// Token: 0x17000878 RID: 2168
 			// (get) Token: 0x06001483 RID: 5251 RVA: 0x0000C287 File Offset: 0x0000A687
@@ -806,30 +782,6 @@ namespace ModuloAdicional.My
 				}
 			}
 
-			// Token: 0x17000890 RID: 2192
-			// (get) Token: 0x0600149B RID: 5275 RVA: 0x0000C50F File Offset: 0x0000A90F
-			// (set) Token: 0x060014C2 RID: 5314 RVA: 0x0000CAD5 File Offset: 0x0000AED5
-			public FrmModificarTicket FrmModificarTicket
-			{
-				[DebuggerHidden]
-				get
-				{
-					this.m_FrmModificarTicket = MyProject.MyForms.Create__Instance__<FrmModificarTicket>(this.m_FrmModificarTicket);
-					return this.m_FrmModificarTicket;
-				}
-				[DebuggerHidden]
-				set
-				{
-					if (value != this.m_FrmModificarTicket)
-					{
-						if (value != null)
-						{
-							throw new ArgumentException("Property can only be set to Nothing");
-						}
-						this.Dispose__Instance__<FrmModificarTicket>(ref this.m_FrmModificarTicket);
-					}
-				}
-			}
 
 			// Token: 0x17000891 RID: 2193
 			// (get) Token: 0x0600149C RID: 5276 RVA: 0x0000C52A File Offset: 0x0000A92A
@@ -1160,9 +1112,6 @@ namespace ModuloAdicional.My
 			[ThreadStatic]
 			private static Hashtable m_FormBeingCreated;
 
-			// Token: 0x04000921 RID: 2337
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public Form1 m_Form1;
 
 			// Token: 0x04000922 RID: 2338
 			[EditorBrowsable(EditorBrowsableState.Never)]
@@ -1260,9 +1209,6 @@ namespace ModuloAdicional.My
 			[EditorBrowsable(EditorBrowsableState.Never)]
 			public frmLogin m_frmLogin;
 
-			// Token: 0x0400093A RID: 2362
-			[EditorBrowsable(EditorBrowsableState.Never)]
-			public FrmModificarTicket m_FrmModificarTicket;
 
 			// Token: 0x0400093B RID: 2363
 			[EditorBrowsable(EditorBrowsableState.Never)]
