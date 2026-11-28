@@ -19,6 +19,7 @@ namespace ModuloAdicional
 		public static readonly Color PeligroHover = Color.FromArgb(185, 28, 28);
 		public static readonly Color Advertencia = Color.FromArgb(217, 119, 6);
 		public static readonly Color Exito = Color.FromArgb(5, 150, 105);
+		public static readonly Color ExitoHover = Color.FromArgb(4, 120, 87);
 		public static readonly Color Neutro = Color.FromArgb(233, 230, 242);
 		public static readonly Color FilaAlterna = Color.FromArgb(250, 249, 253);
 
@@ -26,6 +27,7 @@ namespace ModuloAdicional
 		public const string Fuente = "Segoe UI";
 
 		private static Icon _ico;
+		private static bool _enMain;
 
 		public static void Apply(Form f)
 		{
@@ -45,6 +47,7 @@ namespace ModuloAdicional
 					try { _ico = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 				}
 				if (_ico != null) { f.Icon = _ico; }
+				_enMain = (f.GetType().Name == "main");
 				foreach (Control c in f.Controls) { Aplicar(c, 0, limpiarImagenes); }
 				CablearTeclado(f);
 			}
@@ -119,13 +122,24 @@ namespace ModuloAdicional
 		private static bool EsDestructivo(Control c)
 		{
 			string s = ((c.Name ?? string.Empty) + " " + (c.Text ?? string.Empty)).ToLowerInvariant();
-			return s.Contains("elimin") || s.Contains("borrar") || s.Contains("refoli");
+			return s.Contains("elimin") || s.Contains("borrar") || s.Contains("refoli")
+				|| s.Contains("salir") || s.Contains("panico") || s.Contains("pánico") || s.Contains("sos");
 		}
 
 		private static bool EsSecundario(Control c)
 		{
 			string s = (c.Text ?? string.Empty).ToLowerInvariant();
 			return s.Contains("cancel") || s.Contains("cerrar") || s.Contains("regresar") || s.Contains("volver");
+		}
+
+		// Confirmar / crear / aplicar -> verde.
+		private static bool EsConfirmar(Control c)
+		{
+			string s = ((c.Name ?? string.Empty) + " " + (c.Text ?? string.Empty)).ToLowerInvariant();
+			return s.Contains("guardar") || s.Contains("aceptar") || s.Contains("aplicar")
+				|| s.Contains("ingresar") || s.Contains("entrar") || s.Contains("nueva") || s.Contains("nuevo")
+				|| s.Contains("agregar") || s.Contains("crear") || s.Contains("confirm") || s.Contains("continuar")
+				|| s.Contains("enviar") || s.Contains("descargar") || s.Contains("respald") || s.Contains("recuperar") || s.Contains("restaur");
 		}
 
 		private static void Aplicar(Control c, int nivel, bool limpiar)
@@ -187,11 +201,13 @@ namespace ModuloAdicional
 				else if (c is Button)
 				{
 					Button btn = (Button)c;
-					if (btn.Image == null)
+					// En el contenedor principal (main) la barra se gestiona aparte; no se recolorea.
+					if (!_enMain)
 					{
 						btn.FlatStyle = FlatStyle.Flat;
 						btn.FlatAppearance.BorderSize = 0;
 						btn.Cursor = Cursors.Hand;
+						btn.UseVisualStyleBackColor = false;
 						if (EsDestructivo(btn))
 						{
 							btn.BackColor = Peligro;
@@ -203,6 +219,12 @@ namespace ModuloAdicional
 							btn.BackColor = Neutro;
 							btn.ForeColor = Texto;
 							btn.FlatAppearance.MouseOverBackColor = Rejilla;
+						}
+						else if (EsConfirmar(btn))
+						{
+							btn.BackColor = Exito;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = ExitoHover;
 						}
 						else
 						{
