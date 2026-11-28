@@ -4,26 +4,33 @@ using System.Windows.Forms;
 
 namespace ModuloAdicional
 {
+	// Tema oscuro moderno. Centraliza color, tipografía, estilo de botones (semántico),
+	// teclado y legibilidad para TODAS las pantallas.
 	internal static class Theme
 	{
-		// --- Paleta base ---
-		public static readonly Color Fondo = Color.FromArgb(246, 244, 251);
-		public static readonly Color Panel = Color.FromArgb(255, 255, 255);
-		public static readonly Color Acento = Color.FromArgb(109, 40, 217);
-		public static readonly Color AcentoHover = Color.FromArgb(124, 58, 237);
-		public static readonly Color Texto = Color.FromArgb(26, 21, 38);
-		public static readonly Color Rejilla = Color.FromArgb(216, 212, 230);
+		// --- Superficies (oscuro) ---
+		public static readonly Color Fondo = Color.FromArgb(14, 12, 19);      // #0E0C13
+		public static readonly Color Panel = Color.FromArgb(22, 19, 31);      // #16131F
+		public static readonly Color Panel2 = Color.FromArgb(28, 24, 40);     // #1C1828 (campos)
+		public static readonly Color Panel3 = Color.FromArgb(35, 30, 49);     // #231E31 (secundario)
+		public static readonly Color FilaAlterna = Color.FromArgb(26, 22, 38);
+		public static readonly Color Rejilla = Color.FromArgb(42, 36, 56);    // #2A2438
+		public static readonly Color Borde = Color.FromArgb(42, 36, 56);
 
-		// --- Colores semánticos ---
-		public static readonly Color Peligro = Color.FromArgb(220, 38, 38);
-		public static readonly Color PeligroHover = Color.FromArgb(185, 28, 28);
-		public static readonly Color Advertencia = Color.FromArgb(217, 119, 6);
-		public static readonly Color Exito = Color.FromArgb(5, 150, 105);
-		public static readonly Color ExitoHover = Color.FromArgb(4, 120, 87);
-		public static readonly Color Neutro = Color.FromArgb(233, 230, 242);
-		public static readonly Color FilaAlterna = Color.FromArgb(250, 249, 253);
+		// --- Texto ---
+		public static readonly Color Texto = Color.FromArgb(236, 233, 243);   // #ECE9F3
+		public static readonly Color Muted = Color.FromArgb(154, 146, 173);
 
-		// --- Tipografía ---
+		// --- Marca y semánticos ---
+		public static readonly Color Acento = Color.FromArgb(139, 108, 255);  // #8B6CFF
+		public static readonly Color AcentoHover = Color.FromArgb(120, 87, 245);
+		public static readonly Color Peligro = Color.FromArgb(251, 91, 107);  // #FB5B6B
+		public static readonly Color PeligroHover = Color.FromArgb(226, 59, 77);
+		public static readonly Color Advertencia = Color.FromArgb(246, 178, 86);
+		public static readonly Color Exito = Color.FromArgb(16, 185, 129);    // #10B981
+		public static readonly Color ExitoHover = Color.FromArgb(14, 158, 110);
+		public static readonly Color Neutro = Color.FromArgb(35, 30, 49);     // secundario
+
 		public const string Fuente = "Segoe UI";
 
 		private static Icon _ico;
@@ -54,7 +61,19 @@ namespace ModuloAdicional
 			catch { }
 		}
 
-		// Tamaño mínimo legible para el texto de trabajo (datos).
+		private static Font Reemplazar(Font actual)
+		{
+			try
+			{
+				if (actual != null && actual.FontFamily.Name == "Microsoft Sans Serif")
+				{
+					return new Font(Fuente, actual.Size, actual.Style, actual.Unit);
+				}
+			}
+			catch { }
+			return actual;
+		}
+
 		private static Font Minimo(Font actual, float min)
 		{
 			try
@@ -66,7 +85,136 @@ namespace ModuloAdicional
 			return actual;
 		}
 
-		// Enter = acción primaria, Esc = cancelar/cerrar, foco inicial en el primer campo.
+		// Normaliza: minúsculas y SIN espacios (varios botones usan texto espaciado tipo "I n g r e s a r").
+		private static string Norm(Control c, bool incluirNombre)
+		{
+			string s = (incluirNombre ? (c.Name ?? string.Empty) + " " : string.Empty) + (c.Text ?? string.Empty);
+			return s.ToLowerInvariant().Replace(" ", "").Replace("\r", "").Replace("\n", "");
+		}
+
+		private static bool EsDestructivo(Control c)
+		{
+			string s = Norm(c, true);
+			return s.Contains("elimin") || s.Contains("borrar") || s.Contains("refoli")
+				|| s.Contains("salir") || s.Contains("panico") || s.Contains("pánico") || s.Contains("sos");
+		}
+
+		private static bool EsSecundario(Control c)
+		{
+			string s = Norm(c, false);
+			return s.Contains("cancel") || s.Contains("cerrar") || s.Contains("regresar") || s.Contains("volver");
+		}
+
+		private static bool EsConfirmar(Control c)
+		{
+			string s = Norm(c, true);
+			return s.Contains("guardar") || s.Contains("aceptar") || s.Contains("aplicar")
+				|| s.Contains("ingresar") || s.Contains("entrar") || s.Contains("nueva") || s.Contains("nuevo")
+				|| s.Contains("agregar") || s.Contains("crear") || s.Contains("confirm") || s.Contains("continuar")
+				|| s.Contains("enviar") || s.Contains("descargar") || s.Contains("respald") || s.Contains("recuperar") || s.Contains("restaur");
+		}
+
+		private static void Aplicar(Control c, int nivel, bool limpiar)
+		{
+			try
+			{
+				c.Font = Reemplazar(c.Font);
+
+				if (c is PictureBox)
+				{
+					if (limpiar) { ((PictureBox)c).Image = null; }
+					c.BackColor = Panel;
+					return;
+				}
+				if (c is MenuStrip || c is ToolStrip)
+				{
+					c.BackColor = Panel;
+					c.ForeColor = Texto;
+					return;
+				}
+				if (c is Label || c is CheckBox || c is RadioButton || c is LinkLabel)
+				{
+					c.ForeColor = Texto;
+					try { c.BackColor = Color.Transparent; } catch { }
+				}
+				else if (c is TextBox || c is ComboBox || c is MaskedTextBox || c is NumericUpDown || c is ListBox || c is CheckedListBox)
+				{
+					c.BackColor = Panel2;
+					c.ForeColor = Texto;
+					c.Font = Minimo(c.Font, 9.75f);
+				}
+				else if (c is DataGridView)
+				{
+					DataGridView d = (DataGridView)c;
+					d.BackgroundColor = Panel;
+					d.GridColor = Rejilla;
+					d.BorderStyle = BorderStyle.None;
+					d.EnableHeadersVisualStyles = false;
+					d.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+					d.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+					d.DefaultCellStyle.BackColor = Panel;
+					d.DefaultCellStyle.ForeColor = Texto;
+					d.DefaultCellStyle.SelectionBackColor = Acento;
+					d.DefaultCellStyle.SelectionForeColor = Color.White;
+					d.DefaultCellStyle.Padding = new Padding(4, 2, 4, 2);
+					d.DefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Regular);
+					d.AlternatingRowsDefaultCellStyle.BackColor = FilaAlterna;
+					d.AlternatingRowsDefaultCellStyle.ForeColor = Texto;
+					d.ColumnHeadersDefaultCellStyle.BackColor = Panel3;
+					d.ColumnHeadersDefaultCellStyle.ForeColor = Muted;
+					d.ColumnHeadersDefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Bold);
+					try { d.ColumnHeadersHeight = 32; } catch { }
+					try { d.RowTemplate.Height = 28; } catch { }
+					d.RowHeadersVisible = false;
+				}
+				else if (c is Panel || c is GroupBox || c is TabControl || c is TabPage)
+				{
+					// En oscuro recoloreamos TODOS los niveles para no dejar zonas claras con texto claro.
+					c.BackColor = Panel;
+					c.ForeColor = Texto;
+				}
+				else if (c is Button)
+				{
+					Button btn = (Button)c;
+					if (!_enMain)
+					{
+						btn.FlatStyle = FlatStyle.Flat;
+						btn.FlatAppearance.BorderSize = 0;
+						btn.Cursor = Cursors.Hand;
+						btn.UseVisualStyleBackColor = false;
+						if (EsDestructivo(btn))
+						{
+							btn.BackColor = Peligro;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = PeligroHover;
+						}
+						else if (EsSecundario(btn))
+						{
+							btn.BackColor = Neutro;
+							btn.ForeColor = Texto;
+							btn.FlatAppearance.BorderSize = 1;
+							btn.FlatAppearance.BorderColor = Borde;
+							btn.FlatAppearance.MouseOverBackColor = Rejilla;
+						}
+						else if (EsConfirmar(btn))
+						{
+							btn.BackColor = Exito;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = ExitoHover;
+						}
+						else
+						{
+							btn.BackColor = Acento;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = AcentoHover;
+						}
+					}
+				}
+				foreach (Control hijo in c.Controls) { Aplicar(hijo, nivel + 1, limpiar); }
+			}
+			catch { }
+		}
+
 		private static void CablearTeclado(Form f)
 		{
 			try
@@ -103,140 +251,6 @@ namespace ModuloAdicional
 				catch { }
 				if (c.Controls.Count > 0) { BuscarControles(c, ref aceptar, ref cancelar, ref primerCampo); }
 			}
-		}
-
-		// Cambia la familia a Segoe UI conservando tamaño y estilo. No toca fuentes de icono.
-		private static Font Reemplazar(Font actual)
-		{
-			try
-			{
-				if (actual != null && actual.FontFamily.Name == "Microsoft Sans Serif")
-				{
-					return new Font(Fuente, actual.Size, actual.Style, actual.Unit);
-				}
-			}
-			catch { }
-			return actual;
-		}
-
-		private static bool EsDestructivo(Control c)
-		{
-			string s = ((c.Name ?? string.Empty) + " " + (c.Text ?? string.Empty)).ToLowerInvariant();
-			return s.Contains("elimin") || s.Contains("borrar") || s.Contains("refoli")
-				|| s.Contains("salir") || s.Contains("panico") || s.Contains("pánico") || s.Contains("sos");
-		}
-
-		private static bool EsSecundario(Control c)
-		{
-			string s = (c.Text ?? string.Empty).ToLowerInvariant();
-			return s.Contains("cancel") || s.Contains("cerrar") || s.Contains("regresar") || s.Contains("volver");
-		}
-
-		// Confirmar / crear / aplicar -> verde.
-		private static bool EsConfirmar(Control c)
-		{
-			string s = ((c.Name ?? string.Empty) + " " + (c.Text ?? string.Empty)).ToLowerInvariant();
-			return s.Contains("guardar") || s.Contains("aceptar") || s.Contains("aplicar")
-				|| s.Contains("ingresar") || s.Contains("entrar") || s.Contains("nueva") || s.Contains("nuevo")
-				|| s.Contains("agregar") || s.Contains("crear") || s.Contains("confirm") || s.Contains("continuar")
-				|| s.Contains("enviar") || s.Contains("descargar") || s.Contains("respald") || s.Contains("recuperar") || s.Contains("restaur");
-		}
-
-		private static void Aplicar(Control c, int nivel, bool limpiar)
-		{
-			try
-			{
-				c.Font = Reemplazar(c.Font);
-
-				if (c is PictureBox)
-				{
-					if (limpiar) { ((PictureBox)c).Image = null; }
-					if (nivel <= 3) { c.BackColor = Panel; }
-					return;
-				}
-				if (c is MenuStrip || c is ToolStrip)
-				{
-					c.BackColor = Panel;
-					c.ForeColor = Texto;
-					return;
-				}
-				if (c is Label || c is CheckBox || c is RadioButton || c is LinkLabel)
-				{
-					c.ForeColor = Texto;
-					try { c.BackColor = Color.Transparent; } catch { }
-				}
-				else if (c is TextBox || c is ComboBox || c is MaskedTextBox || c is NumericUpDown || c is ListBox || c is CheckedListBox)
-				{
-					c.BackColor = Color.White;
-					c.ForeColor = Texto;
-					c.Font = Minimo(c.Font, 9.75f);
-				}
-				else if (c is DataGridView)
-				{
-					DataGridView d = (DataGridView)c;
-					d.BackgroundColor = Color.White;
-					d.GridColor = Rejilla;
-					d.BorderStyle = BorderStyle.None;
-					d.EnableHeadersVisualStyles = false;
-					d.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-					d.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-					d.DefaultCellStyle.BackColor = Color.White;
-					d.DefaultCellStyle.ForeColor = Texto;
-					d.DefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Regular);
-					d.DefaultCellStyle.SelectionBackColor = Acento;
-					d.DefaultCellStyle.SelectionForeColor = Color.White;
-					d.DefaultCellStyle.Padding = new Padding(4, 2, 4, 2);
-					d.AlternatingRowsDefaultCellStyle.BackColor = FilaAlterna;
-					d.ColumnHeadersDefaultCellStyle.BackColor = Acento;
-					d.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-					d.ColumnHeadersDefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Bold);
-					try { d.ColumnHeadersHeight = 30; } catch { }
-					try { d.RowTemplate.Height = 26; } catch { }
-					d.RowHeadersVisible = false;
-				}
-				else if (c is Panel || c is GroupBox || c is TabControl || c is TabPage)
-				{
-					if (nivel <= 3) { c.BackColor = Panel; }
-				}
-				else if (c is Button)
-				{
-					Button btn = (Button)c;
-					// En el contenedor principal (main) la barra se gestiona aparte; no se recolorea.
-					if (!_enMain)
-					{
-						btn.FlatStyle = FlatStyle.Flat;
-						btn.FlatAppearance.BorderSize = 0;
-						btn.Cursor = Cursors.Hand;
-						btn.UseVisualStyleBackColor = false;
-						if (EsDestructivo(btn))
-						{
-							btn.BackColor = Peligro;
-							btn.ForeColor = Color.White;
-							btn.FlatAppearance.MouseOverBackColor = PeligroHover;
-						}
-						else if (EsSecundario(btn))
-						{
-							btn.BackColor = Neutro;
-							btn.ForeColor = Texto;
-							btn.FlatAppearance.MouseOverBackColor = Rejilla;
-						}
-						else if (EsConfirmar(btn))
-						{
-							btn.BackColor = Exito;
-							btn.ForeColor = Color.White;
-							btn.FlatAppearance.MouseOverBackColor = ExitoHover;
-						}
-						else
-						{
-							btn.BackColor = Acento;
-							btn.ForeColor = Color.White;
-							btn.FlatAppearance.MouseOverBackColor = AcentoHover;
-						}
-					}
-				}
-				foreach (Control hijo in c.Controls) { Aplicar(hijo, nivel + 1, limpiar); }
-			}
-			catch { }
 		}
 	}
 }
