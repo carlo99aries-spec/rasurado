@@ -7,6 +7,15 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 
 ---
 
+## Fase 9 — Rediseño visual moderno (oscuro) 🔧
+*Dirección aprobada: estética oscura moderna. Prototipo interactivo como especificación.*
+- ✅ Prototipo del rediseño (shell con navegación lateral + pantallas clave), estética oscura.
+- ✅ Tema **oscuro** aplicado a las 39 pantallas (paleta, superficies, tablas, inputs, botones semánticos).
+- ✅ Pantalla de acceso **rediseñada** y verificada (título + subtítulo, estado vacío, botones por rol).
+- ⬜ **Shell de `main` → navegación lateral** (el cambio estructural central del look nuevo). Requiere ver `main`, que necesita login + base de datos.
+- ⬜ **Layout moderno por pantalla de datos** (tarjetas, jerarquía, espaciado) en ~37 formularios. Requieren la base del cliente para renderizar y verificar.
+- **Límite real:** solo la pantalla de acceso renderiza sin base de datos; el resto necesita el entorno del cliente (o una BD de prueba) para rediseñar y verificar sin trabajar a ciegas.
+
 ## Fase 0 — Base técnica ✅
 *Pre-requisito para poder compilar y versionar.*
 - ✅ Proyecto autocontenido: dependencias en `refs/`, rutas relativas (sin rutas de otra máquina).
