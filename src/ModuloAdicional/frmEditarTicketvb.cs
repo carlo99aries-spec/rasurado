@@ -1499,7 +1499,7 @@ namespace ModuloAdicional
 				bool flag = !sqlDataReader.HasRows;
 				if (flag)
 				{
-					Interaction.MsgBox("No existe el ticket en la base de datos o esta fuera del rango de tu licencia , verifica el folio que estas ingresando! ", MsgBoxStyle.Information, this.Text);
+					Interaction.MsgBox("No existe el ticket en la base de datos o esta fuera del rango de tu licencia , verifica el folio que estás ingresando! ", MsgBoxStyle.Information, this.Text);
 					this.txtPersonas.Text = "0";
 					this.TxtFacturado.Text = "N/A";
 					this.txtFechadelTicket.Text = "N/A";
@@ -1670,7 +1670,7 @@ namespace ModuloAdicional
 			bool flag4 = Operators.CompareString(this.TxtFacturado.Text, "FACTURADO", false) == 0;
 			if (flag4)
 			{
-				Interaction.MsgBox("Esta ingresando un folio facturado no puedes editarlo , intenta con otro!", MsgBoxStyle.Information, this.Text);
+				Interaction.MsgBox("Estás ingresando un folio facturado no puedes editarlo , intenta con otro!", MsgBoxStyle.Information, this.Text);
 				this.dgvNotas.Enabled = false;
 				this.BtnAgregarProducto.Visible = false;
 				this.btnEliminarProducto.Visible = false;
@@ -1680,7 +1680,7 @@ namespace ModuloAdicional
 				bool flag5 = Conversions.ToDouble(this.txtotros.Text) != 0.0;
 				if (flag5)
 				{
-					Interaction.MsgBox("Esta ingresando un folio cobrado en OTROS no puedes editarlo ,Eliminado desde la eliminacion Masiva,  intenta con otro!", MsgBoxStyle.Information, this.Text);
+					Interaction.MsgBox("Estás ingresando un folio cobrado en OTROS no puedes editarlo ,Eliminado desde Eliminar Folios,  intenta con otro!", MsgBoxStyle.Information, this.Text);
 					this.dgvNotas.Enabled = false;
 					this.BtnAgregarProducto.Visible = false;
 					this.btnEliminarProducto.Visible = false;
@@ -1690,7 +1690,7 @@ namespace ModuloAdicional
 					bool flag6 = (Conversions.ToDouble(this.txtTarjeta.Text) != 0.0) & (Conversions.ToDouble(this.txtEfectivo.Text) != 0.0);
 					if (flag6)
 					{
-						Interaction.MsgBox("Esta ingresando un folio cobrado con Tarjeta y Efectivo puedes retirar productos para disminuir el efectivo!", MsgBoxStyle.Information, this.Text);
+						Interaction.MsgBox("Estás ingresando un folio cobrado con Tarjeta y Efectivo puedes retirar productos para disminuir el efectivo!", MsgBoxStyle.Information, this.Text);
 						this.dgvNotas.Enabled = true;
 						this.BtnAgregarProducto.Visible = true;
 						this.btnEliminarProducto.Visible = true;
@@ -1700,7 +1700,7 @@ namespace ModuloAdicional
 						bool flag7 = Conversions.ToDouble(this.txtTarjeta.Text) != 0.0;
 						if (flag7)
 						{
-							Interaction.MsgBox("Esta ingresando un folio cobrado en Tarjeta no puedes editarlo , intenta con otro!", MsgBoxStyle.Information, this.Text);
+							Interaction.MsgBox("Estás ingresando un folio cobrado en Tarjeta no puedes editarlo , intenta con otro!", MsgBoxStyle.Information, this.Text);
 							this.dgvNotas.Enabled = false;
 							this.BtnAgregarProducto.Visible = false;
 							this.btnEliminarProducto.Visible = false;
@@ -1878,7 +1878,7 @@ namespace ModuloAdicional
 			bool flag10 = Conversions.ToDouble(this.txtEfectivo.Text) < 1.0;
 			if (flag10)
 			{
-				Interaction.MsgBox("El Efectivo no puede ser menor a $ 0.00 , Valida la informacion!", MsgBoxStyle.Information, this.Text);
+				Interaction.MsgBox("El Efectivo no puede ser menor a $ 0.00 , Valida la información.", MsgBoxStyle.Information, this.Text);
 			}
 			this.dgvNotas.ClearSelection();
 		}
@@ -2129,7 +2129,7 @@ namespace ModuloAdicional
 					(enumerator2 as IDisposable).Dispose();
 				}
 			}
-			Interaction.MsgBox("Productos eliminados!", MsgBoxStyle.Information, this.Text);
+			Interaction.MsgBox("Productos eliminados.", MsgBoxStyle.Information, this.Text);
 			this.MostarReporte1();
 			this.btnAplicar.Visible = true;
 			this.BtnVolver.Visible = false;
@@ -2183,7 +2183,7 @@ namespace ModuloAdicional
 			catch (Exception ex3)
 			{
 			}
-			Interaction.MsgBox("Ticket guardado exitosamente! , Captura otro folio para seguir editando!", MsgBoxStyle.Information, this.Text);
+			Interaction.MsgBox("Ticket guardado correctamente. Captura otro folio para seguir editando.", MsgBoxStyle.Information, this.Text);
 			this.BtnVolver.Visible = true;
 			this.btnAplicar.Visible = false;
 			this.dgvNotas.Rows.Clear();
@@ -2906,7 +2906,7 @@ namespace ModuloAdicional
 						catch (Exception ex8)
 						{
 						}
-						Interaction.MsgBox("Productos Cargados Exitosamente!", MsgBoxStyle.Information, this.Text);
+						Interaction.MsgBox("Productos cargados correctamente.", MsgBoxStyle.Information, this.Text);
 					}
 					this.PanelBuscarProducto.Visible = false;
 					this.btnEliminarProducto.Visible = false;
@@ -2938,7 +2938,7 @@ namespace ModuloAdicional
 				bool flag = !sqlDataReader.HasRows;
 				if (flag)
 				{
-					Interaction.MsgBox("No existe el ticket en la base de datos , verifica el folio que estas ingresando! ", MsgBoxStyle.Information, this.Text);
+					Interaction.MsgBox("No existe el ticket en la base de datos , verifica el folio que estás ingresando! ", MsgBoxStyle.Information, this.Text);
 					this.txtPersonas.Text = "0";
 					this.TxtFacturado.Text = "N/A";
 					this.txtFechadelTicket.Text = "N/A";
@@ -3121,7 +3121,7 @@ namespace ModuloAdicional
 				bool flag = !sqlDataReader.HasRows;
 				if (flag)
 				{
-					Interaction.MsgBox("No existe el ticket en la base de datos , verifica el folio que estas ingresando! ", MsgBoxStyle.Information, this.Text);
+					Interaction.MsgBox("No existe el ticket en la base de datos , verifica el folio que estás ingresando! ", MsgBoxStyle.Information, this.Text);
 					this.txtPersonas.Text = "0";
 					this.TxtFacturado.Text = "N/A";
 					this.txtFechadelTicket.Text = "N/A";

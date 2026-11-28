@@ -587,7 +587,7 @@ namespace ModuloAdicional
 				if (flag3)
 				{
 					this.cmbAnio.Enabled = false;
-					Interaction.MsgBox("Par utilizar esta funcion , dirigete a Configuracion > Empresa/Tickets > Edita y Activa los parametros!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Para utilizar esta función, ve a Configuración > Empresa/Tickets y activa los parámetros.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
@@ -911,7 +911,7 @@ namespace ModuloAdicional
 							bool flag6 = !sqlDataReader.HasRows;
 							if (flag6)
 							{
-								Interaction.MsgBox("No hay registros para mostrar!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay registros para mostrar.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 					}
@@ -988,7 +988,7 @@ namespace ModuloAdicional
 							bool flag10 = !sqlDataReader.HasRows;
 							if (flag10)
 							{
-								Interaction.MsgBox("No hay registros para mostrar!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay registros para mostrar.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 					}
@@ -1094,7 +1094,7 @@ namespace ModuloAdicional
 							bool flag16 = !sqlDataReader.HasRows;
 							if (flag16)
 							{
-								Interaction.MsgBox("No hay registros para mostrar!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay registros para mostrar.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 					}
@@ -1171,7 +1171,7 @@ namespace ModuloAdicional
 							bool flag20 = !sqlDataReader.HasRows;
 							if (flag20)
 							{
-								Interaction.MsgBox("No hay registros para mostrar!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay registros para mostrar.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 					}
@@ -1885,7 +1885,7 @@ namespace ModuloAdicional
 											}
 											catch (Exception ex)
 											{
-												Interaction.MsgBox("Error de impresion", MsgBoxStyle.OkOnly, null);
+												Interaction.MsgBox("Error de impresión", MsgBoxStyle.OkOnly, null);
 											}
 										}
 										catch (Exception ex2)
@@ -1938,7 +1938,7 @@ namespace ModuloAdicional
 			bool flag = this.dgvNotas.Rows.Count == 0;
 			if (flag)
 			{
-				Interaction.MsgBox("No hay Tickets para imprimir,intenta nuevamenete!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("No hay tickets para imprimir. Intenta nuevamente.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{

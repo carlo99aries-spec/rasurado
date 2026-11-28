@@ -983,7 +983,7 @@ namespace ModuloAdicional
 						sqlQuery.execQuery(text2);
 						this.refrescaDatos();
 						this.dgvNotas.ClearSelection();
-						Interaction.MsgBox("Turno editado correctamente!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("Turno editado correctamente.", MsgBoxStyle.OkOnly, null);
 						this.dgvNotas.ClearSelection();
 					}
 					else
