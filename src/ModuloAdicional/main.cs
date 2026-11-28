@@ -159,6 +159,12 @@ namespace ModuloAdicional
 				this.Controls.Add(gutter);
 				gutter.BringToFront();
 
+				// CRÍTICO: el dock se calcula del fondo del z-order hacia el frente.
+				// El contenedor Dock=Fill debe quedar AL FRENTE para acoplarse al
+				// final y ocupar solo el espacio restante a la derecha de la barra;
+				// si no, se acomoda desde x=0 y la barra tapa el inicio del módulo.
+				this.PanelContenedorForms.BringToFront();
+
 				this.PanelMenuModulo.Visible = false;
 				this.PanelConfiguracion.Visible = false;
 				try { this.mainMenu.Visible = false; } catch { }
