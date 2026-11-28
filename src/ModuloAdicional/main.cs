@@ -149,6 +149,16 @@ namespace ModuloAdicional
 				this.Controls.Add(side);
 				side.BringToFront();
 
+				// Separador acoplado entre la barra lateral y el contenido. A diferencia
+				// de Padding (que los formularios incrustados ignoran), un panel Dock=Left
+				// SÍ reserva espacio, así el contenido nunca queda pegado ni debajo del menú.
+				System.Windows.Forms.Panel gutter = new System.Windows.Forms.Panel();
+				gutter.Dock = System.Windows.Forms.DockStyle.Left;
+				gutter.Width = 16;
+				gutter.BackColor = Theme.Fondo;
+				this.Controls.Add(gutter);
+				gutter.BringToFront();
+
 				this.PanelMenuModulo.Visible = false;
 				this.PanelConfiguracion.Visible = false;
 				try { this.mainMenu.Visible = false; } catch { }

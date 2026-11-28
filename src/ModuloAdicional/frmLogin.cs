@@ -24,6 +24,37 @@ namespace ModuloAdicional
 			Theme.Apply(this, true);
 			this.Text = "MantenimientoV - Acceso";
 			try { this.AcceptButton = this.Button1; this.ActiveControl = this.txtlogin; } catch { }
+			this.AgregarBotonCerrar();
+		}
+
+		// La ventana no tiene barra de título (FormBorderStyle.None), así que
+		// agregamos un botón ✕ para poder cerrar sin forzar el cierre.
+		private void AgregarBotonCerrar()
+		{
+			try
+			{
+				Button x = new Button();
+				x.Text = "✕";
+				x.Size = new Size(30, 28);
+				x.FlatStyle = FlatStyle.Flat;
+				x.FlatAppearance.BorderSize = 0;
+				x.FlatAppearance.MouseOverBackColor = Theme.Peligro;
+				x.Font = new Font(Theme.Fuente, 11f, FontStyle.Bold);
+				x.ForeColor = Theme.Muted;
+				x.BackColor = Theme.Panel;
+				x.Cursor = Cursors.Hand;
+				x.TabStop = false;
+				x.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+				x.Location = new Point(this.ClientSize.Width - x.Width - 6, 6);
+				x.Click += delegate
+				{
+					try { MyProject.Forms.main.Close(); } catch { }
+					try { Application.Exit(); } catch { }
+				};
+				this.Controls.Add(x);
+				x.BringToFront();
+			}
+			catch { }
 		}
 
 		// Token: 0x17000557 RID: 1367

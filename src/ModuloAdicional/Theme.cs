@@ -8,31 +8,113 @@ namespace ModuloAdicional
 	// teclado y legibilidad para TODAS las pantallas.
 	internal static class Theme
 	{
-		// --- Superficies (oscuro) ---
-		public static readonly Color Fondo = Color.FromArgb(14, 12, 19);      // #0E0C13
-		public static readonly Color Panel = Color.FromArgb(22, 19, 31);      // #16131F
-		public static readonly Color Panel2 = Color.FromArgb(28, 24, 40);     // #1C1828 (campos)
-		public static readonly Color Panel3 = Color.FromArgb(35, 30, 49);     // #231E31 (secundario)
-		public static readonly Color FilaAlterna = Color.FromArgb(26, 22, 38);
-		public static readonly Color Rejilla = Color.FromArgb(42, 36, 56);    // #2A2438
-		public static readonly Color Borde = Color.FromArgb(42, 36, 56);
+		// ==================================================================
+		//  PALETA — TEMA CLARO.  EDITA LOS COLORES AQUÍ.
+		//  ------------------------------------------------------------------
+		//  ¿No quieres recompilar? Crea un archivo de texto llamado  tema.ini
+		//  junto a MantenimientoV.exe con una línea por color, por ejemplo:
+		//
+		//        acento = #2563EB
+		//        fondo  = #F4F5F7
+		//
+		//  Claves válidas: fondo, panel, panel2, panel3, texto, muted,
+		//                  acento, peligro, exito, borde.
+		//  (los tonos de hover/selección se calculan solos a partir de estos)
+		// ==================================================================
+
+		// --- Superficies ---
+		public static Color Fondo = Hex("#F4F5F7");        // fondo de la ventana
+		public static Color Panel = Hex("#FFFFFF");        // tarjetas y barra lateral
+		public static Color Panel2 = Hex("#FFFFFF");       // campos de captura
+		public static Color Panel3 = Hex("#EEF0F4");       // superficie secundaria / hover
+		public static Color FilaAlterna = Hex("#F7F8FA");  // filas alternas de tablas
+		public static Color Rejilla = Hex("#E3E6EB");      // líneas de tablas
+		public static Color Borde = Hex("#DADEE5");        // bordes
 
 		// --- Texto ---
-		public static readonly Color Texto = Color.FromArgb(236, 233, 243);   // #ECE9F3
-		public static readonly Color Muted = Color.FromArgb(154, 146, 173);
+		public static Color Texto = Hex("#1E2430");        // texto principal
+		public static Color Muted = Hex("#6B7280");        // texto secundario
 
 		// --- Marca y semánticos ---
-		public static readonly Color Acento = Color.FromArgb(139, 108, 255);  // #8B6CFF
-		public static readonly Color AcentoHover = Color.FromArgb(120, 87, 245);
-		public static readonly Color AcentoSoft = Color.FromArgb(32, 25, 54); // selección en el menú
-		public static readonly Color Peligro = Color.FromArgb(251, 91, 107);  // #FB5B6B
-		public static readonly Color PeligroHover = Color.FromArgb(226, 59, 77);
-		public static readonly Color Advertencia = Color.FromArgb(246, 178, 86);
-		public static readonly Color Exito = Color.FromArgb(16, 185, 129);    // #10B981
-		public static readonly Color ExitoHover = Color.FromArgb(14, 158, 110);
-		public static readonly Color Neutro = Color.FromArgb(35, 30, 49);     // secundario
+		public static Color Acento = Hex("#7C5CFF");       // primario (violeta)
+		public static Color AcentoHover = Hex("#6A49F2");
+		public static Color AcentoSoft = Hex("#EDE9FF");   // selección en el menú
+		public static Color Peligro = Hex("#E5484D");      // destructivo (rojo)
+		public static Color PeligroHover = Hex("#CF363B");
+		public static Color Advertencia = Hex("#D98A1F");
+		public static Color Exito = Hex("#15A34A");        // confirmar / crear (verde)
+		public static Color ExitoHover = Hex("#12833C");
+		public static Color Neutro = Hex("#EEF0F4");       // botón secundario (fondo claro)
 
 		public const string Fuente = "Segoe UI";
+
+		static Theme() { CargarTema(); }
+
+		// Convierte "#RRGGBB" en Color (tolerante a errores).
+		private static Color Hex(string s)
+		{
+			try
+			{
+				s = (s ?? "").Trim().TrimStart('#');
+				if (s.Length == 6)
+				{
+					return Color.FromArgb(
+						Convert.ToInt32(s.Substring(0, 2), 16),
+						Convert.ToInt32(s.Substring(2, 2), 16),
+						Convert.ToInt32(s.Substring(4, 2), 16));
+				}
+			}
+			catch { }
+			return Color.Gray;
+		}
+
+		// Mezcla dos colores (t=0 → a, t=1 → b). Para derivar hover/selección.
+		private static Color Mezcla(Color a, Color b, double t)
+		{
+			return Color.FromArgb(
+				(int)(a.R + (b.R - a.R) * t),
+				(int)(a.G + (b.G - a.G) * t),
+				(int)(a.B + (b.B - a.B) * t));
+		}
+
+		// Lee tema.ini (si existe) junto al .exe y recalcula los tonos derivados.
+		private static void CargarTema()
+		{
+			try
+			{
+				string ruta = System.IO.Path.Combine(Application.StartupPath, "tema.ini");
+				if (System.IO.File.Exists(ruta))
+				{
+					foreach (string lineaRaw in System.IO.File.ReadAllLines(ruta))
+					{
+						string linea = (lineaRaw ?? "").Trim();
+						if (linea.Length == 0 || linea.StartsWith("#") || linea.StartsWith(";") || !linea.Contains("=")) { continue; }
+						int p = linea.IndexOf('=');
+						string clave = linea.Substring(0, p).Trim().ToLowerInvariant();
+						Color v = Hex(linea.Substring(p + 1));
+						switch (clave)
+						{
+							case "fondo": Fondo = v; break;
+							case "panel": Panel = v; break;
+							case "panel2": Panel2 = v; break;
+							case "panel3": Panel3 = v; Neutro = v; break;
+							case "texto": Texto = v; break;
+							case "muted": Muted = v; break;
+							case "acento": Acento = v; break;
+							case "peligro": Peligro = v; break;
+							case "exito": Exito = v; break;
+							case "borde": Borde = v; Rejilla = v; break;
+						}
+					}
+				}
+			}
+			catch { }
+			// Tonos derivados: un cambio en el .ini se refleja solo en hover/selección.
+			AcentoHover = Mezcla(Acento, Color.Black, 0.12);
+			AcentoSoft = Mezcla(Acento, Color.White, 0.86);
+			PeligroHover = Mezcla(Peligro, Color.Black, 0.12);
+			ExitoHover = Mezcla(Exito, Color.Black, 0.14);
+		}
 
 		private static Icon _ico;
 		private static bool _enMain;
