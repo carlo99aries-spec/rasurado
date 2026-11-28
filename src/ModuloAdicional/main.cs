@@ -109,11 +109,11 @@ namespace ModuloAdicional
 			SqlQuery_Conn sqlQuery_Conn = new SqlQuery_Conn();
 			this.PanelMenuModulo.Visible = false;
 			this.PanelConfiguracion.Visible = false;
-			this.ToolTip_EliminarFolios.SetToolTip(this.btnEliminacionMasiva, "Elimina folios y re numera los consecutivos de folios.");
-			this.ToolTip_EliminarProductos.SetToolTip(this.btnEliminarProductos, "Elimina productos de las folios de manera aleatoria y elije cuantos productos dejar por folio.");
-			this.ToolTip_SustituirProd.SetToolTip(this.btnRemplazarProductos, "Sustituye productos en espefico de los folios.");
-			this.ToolTip_EliminaRempllaza.SetToolTip(this.btnEliminaYRemplaza, "Reemplaza un producto en espefico a todos los folios.");
-			this.ToolTip_ModificarTikcet.SetToolTip(this.BtnModificar1Ticket, "Carga y elimina productos o edita la forma de pago de un folio es especifico.");
+			this.ToolTip_EliminarFolios.SetToolTip(this.btnEliminacionMasiva, "Elimina folios y renumera los consecutivos.");
+			this.ToolTip_EliminarProductos.SetToolTip(this.btnEliminarProductos, "Elimina productos de los folios de forma aleatoria y elige cuántos productos dejar por folio.");
+			this.ToolTip_SustituirProd.SetToolTip(this.btnRemplazarProductos, "Sustituye productos específicos en los folios.");
+			this.ToolTip_EliminaRempllaza.SetToolTip(this.btnEliminaYRemplaza, "Reemplaza un producto específico en todos los folios.");
+			this.ToolTip_ModificarTikcet.SetToolTip(this.BtnModificar1Ticket, "Carga y elimina productos, o edita la forma de pago de un folio específico.");
 			this.lblIdrevision.Text = "2.0.3.0";
 			bool flag = MyProject.Computer.FileSystem.FileExists(Tools.ArchivoEjecutar);
 			checked
