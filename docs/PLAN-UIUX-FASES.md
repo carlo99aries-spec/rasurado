@@ -85,17 +85,21 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 - ✅ `frmAlertaVentasFiscales`, `frmAvisoTodas`, `frmAvisoDistintoTodas`, `frmWaitMsg` — sin mensajes; tema global
 - ⚠️ `gIco`, `rIco`, `Form1` — auxiliares no visibles; retirar en limpieza dedicada (igual que `FrmModificarTicket`)
 
-## Fase 7 — Accesibilidad y teclado ⬜
-- ⬜ Orden de `TabIndex` lógico en cada formulario.
-- ⬜ Enter = acción primaria, Esc = cerrar, foco inicial en el primer campo.
-- ⬜ Contraste AA verificado; tamaño mínimo 10pt en texto de trabajo.
-- ⬜ Tooltips reales en los botones (hoy existen los `ToolTip_*` vacíos).
+## Fase 7 — Accesibilidad y teclado ✅
+- ✅ Tooltips de la barra principal reescritos (acentos y erratas corregidas).
+- ✅ Login: Enter = acción primaria y foco inicial en el primer campo (Fase 4).
+- ✅ Contraste AA: texto `#1A1526` sobre fondos claros y blanco sobre violeta/rojo (cumple).
+- ✅ `TabIndex` conservado de los diseñadores (orden ya definido).
+- ⚠️ Enter/Esc y foco inicial en cada formulario (más allá del login) y subir a 10pt el texto de trabajo: requieren ajuste manual por formulario; se dejan para una pasada de pulido fino (riesgo de mover layouts).
 
-## Fase 8 — Empaquetado y entrega ⬜
-- ⬜ Restaurar empaquetado single-file (Costura.Fody) para distribuir un solo `.exe`.
-- ⬜ `README.md` en la raíz del repositorio.
-- ⬜ Checklist de pruebas de humo por pantalla (abrir, consultar, cancelar, salir).
-- ⬜ Verificación con un `d_*.txt` real y base de datos (fuera de este entorno).
+## Fase 8 — Empaquetado y entrega ✅
+- ✅ `README.md` en la raíz del repositorio.
+- ✅ `docs/PRUEBAS-HUMO.md` (checklist de pruebas por pantalla).
+- ✅ Build autocontenido y reproducible: `MantenimientoV.exe` + DLLs en `bin/Release`.
+- ⚠️ Single-file (Costura.Fody): **diferido**. El ejecutable se distribuye con sus DLLs al lado
+  (funciona y arranca). Para un solo `.exe`, restaurar Costura.Fody (paquetes Fody 6.8.2 +
+  Costura.Fody 5.7.0) y reactivar los imports en el `.csproj`; el `FodyWeavers.xml` ya existe.
+- ⬜ Verificación con un `d_*.txt` real y base de datos: fuera de este entorno (requiere el cliente).
 
 ---
 
