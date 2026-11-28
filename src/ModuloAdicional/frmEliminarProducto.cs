@@ -18905,6 +18905,21 @@ namespace ModuloAdicional
 		}
 
 		// Token: 0x06000969 RID: 2409 RVA: 0x000C45C0 File Offset: 0x000C29C0
+		private int FoliosSeleccionados()
+		{
+			int n = 0;
+			try
+			{
+				foreach (DataGridViewRow r in this.dgvNotas.Rows)
+				{
+					object v = r.Cells["Eliminar"].Value;
+					if (v != null && Conversions.ToBoolean(v)) { n++; }
+				}
+			}
+			catch { }
+			return n;
+		}
+
 		private void btnAplicar_Click(object sender, EventArgs e)
 		{
 			DateTime fIni = this.dateFechaIni.Value.Date;
@@ -18939,7 +18954,7 @@ namespace ModuloAdicional
 			string text3 = Conversions.ToDate(this.dateFechaIni.Text + " " + this.dateHoraIni.Text).ToString(Tools.strFormatoFechaLargo);
 			string text4 = Conversions.ToDate(this.dateFechaFin.Text + " " + this.dateHoraFin.Text).ToString(Tools.strFormatoFechaLargo);
 			SqlQuery sqlQuery6 = new SqlQuery();
-			object obj = "SE MODIFICARAN LOS FOLIOS SELECCIONADOS, Deseas continuar?";
+			object obj = "Se modificarán " + this.FoliosSeleccionados() + " folio(s) del período " + this.dateFechaIni.Value.ToShortDateString() + " al " + this.dateFechaFin.Value.ToShortDateString() + ". Se eliminarán los productos indicados. Esta acción no se puede deshacer. ¿Deseas continuar?";
 			object obj2 = 276;
 			object obj3 = "ATENCIÓN!!!";
 			object obj4 = Interaction.MsgBox(RuntimeHelpers.GetObjectValue(obj), (MsgBoxStyle)Conversions.ToInteger(obj2), RuntimeHelpers.GetObjectValue(obj3));

@@ -11668,6 +11668,21 @@ namespace ModuloAdicional
 		}
 
 		// Token: 0x06001145 RID: 4421 RVA: 0x00159390 File Offset: 0x00157790
+		private int FoliosSeleccionados()
+		{
+			int n = 0;
+			try
+			{
+				foreach (DataGridViewRow r in this.dgvNotas.Rows)
+				{
+					object v = r.Cells["Modificar"].Value;
+					if (v != null && Conversions.ToBoolean(v)) { n++; }
+				}
+			}
+			catch { }
+			return n;
+		}
+
 		private void Button1_Click(object sender, EventArgs e)
 		{
 			this.lblfechayhora.Text = DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt");
@@ -11675,7 +11690,7 @@ namespace ModuloAdicional
 			SqlQuery sqlQuery = new SqlQuery();
 			SqlQuery_Conn sqlQuery_Conn = new SqlQuery_Conn();
 			SqlQuery sqlQuery2 = new SqlQuery();
-			object obj = "SE MODIFICARAN LOS FOLIOS SELECCIONADOS, Deseas continuar?";
+			object obj = "Se modificarán " + this.FoliosSeleccionados() + " folio(s) del período " + this.dateFechaIni.Value.ToShortDateString() + " al " + this.dateFechaFin.Value.ToShortDateString() + ". Se sustituirán los productos indicados. Esta acción no se puede deshacer. ¿Deseas continuar?";
 			object obj2 = 276;
 			object obj3 = "ATENCIÓN!!!";
 			object obj4 = Interaction.MsgBox(RuntimeHelpers.GetObjectValue(obj), (MsgBoxStyle)Conversions.ToInteger(obj2), RuntimeHelpers.GetObjectValue(obj3));
