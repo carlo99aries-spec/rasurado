@@ -460,8 +460,8 @@
     <Reference Include="System.Runtime.CompilerServices.Unsafe"><HintPath>refs\System.Runtime.CompilerServices.Unsafe.dll</HintPath></Reference>
     <Reference Include="System.Numerics.Vectors"><HintPath>refs\System.Numerics.Vectors.dll</HintPath></Reference>
   </ItemGroup>
-  <Import Project="C:\Users\carlos\rev\packages\Costura.Fody.5.7.0\build\Costura.Fody.props" Condition="Exists('C:\Users\carlos\rev\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" />
-  <Import Project="C:\Users\carlos\rev\packages\Fody.6.8.2\build\Fody.targets" Condition="Exists('C:\Users\carlos\rev\packages\Fody.6.8.2\build\Fody.targets')" />
-  <Import Project="C:\Users\carlos\rev\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets" Condition="Exists('C:\Users\carlos\rev\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets')" /></Project>
+  <Import Project="$(ProjectDir)tools\Costura.Fody.5.7.0\build\Costura.Fody.props" Condition="Exists('$(ProjectDir)tools\Costura.Fody.5.7.0\build\Costura.Fody.props')" />
+  <Import Project="$(ProjectDir)tools\Fody.6.8.2\build\Fody.targets" Condition="Exists('$(ProjectDir)tools\Fody.6.8.2\build\Fody.targets')" />
+  <Import Project="$(ProjectDir)tools\Costura.Fody.5.7.0\build\Costura.Fody.targets" Condition="Exists('$(ProjectDir)tools\Costura.Fody.5.7.0\build\Costura.Fody.targets')" /></Project>
 
 

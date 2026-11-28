@@ -51,9 +51,7 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 - ✅ `frmEditarTurnos` (Editar turnos) — texto pulido
 - ✅ `frmImprimir_Tickets` (Imprimir tickets) — acentos/erratas corregidas
 - ✅ `frmEditarTicketvb` (Editar ticket) — acentos/erratas y tono corregidos
-- ⚠️ `FrmModificarTicket`: confirmado **código muerto** (nunca se abre; `main` usa `FormModificarTicket`).
-  No se borra aún porque está enganchado al factory autogenerado `My/MyProject.cs`.
-  Retirar en una pasada de limpieza dedicada (quitar 3 archivos + entradas en `.csproj` + miembros en `MyProject.cs`).
+- ✅ `FrmModificarTicket`: **retirado** (código muerto) — archivos, entradas `.csproj` y miembros del factory `My/MyProject.cs`.
 
 ### 6.2 Catálogos y formas de pago ✅
 - ✅ `frmProductos` (Productos) — mensajes pulidos
@@ -83,23 +81,27 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 ### 6.7 Alertas y auxiliares ✅
 - ✅ `FrmAlertaDePanico` — "Proceso finalizado."
 - ✅ `frmAlertaVentasFiscales`, `frmAvisoTodas`, `frmAvisoDistintoTodas`, `frmWaitMsg` — sin mensajes; tema global
-- ⚠️ `gIco`, `rIco`, `Form1` — auxiliares no visibles; retirar en limpieza dedicada (igual que `FrmModificarTicket`)
+- ✅ `Form1` — **retirado** (código muerto).
+- ✅ `gIco`, `rIco` — **se conservan**: no son código muerto, aportan el icono de ventana (`MyProject.Forms.gIco/rIco.Icon`).
 
 ## Fase 7 — Accesibilidad y teclado ✅
 - ✅ Tooltips de la barra principal reescritos (acentos y erratas corregidas).
 - ✅ Login: Enter = acción primaria y foco inicial en el primer campo (Fase 4).
 - ✅ Contraste AA: texto `#1A1526` sobre fondos claros y blanco sobre violeta/rojo (cumple).
 - ✅ `TabIndex` conservado de los diseñadores (orden ya definido).
-- ⚠️ Enter/Esc y foco inicial en cada formulario (más allá del login) y subir a 10pt el texto de trabajo: requieren ajuste manual por formulario; se dejan para una pasada de pulido fino (riesgo de mover layouts).
+- ✅ Enter/Esc y foco inicial en **todas** las pantallas: el `Theme` detecta el botón de aceptar/cancelar y el primer campo y los asigna (`AcceptButton`/`CancelButton`/`ActiveControl`), excepto el contenedor MDI.
+- ✅ Texto de trabajo con tamaño mínimo 9.75pt (campos de datos y celdas de tablas).
 
 ## Fase 8 — Empaquetado y entrega ✅
 - ✅ `README.md` en la raíz del repositorio.
 - ✅ `docs/PRUEBAS-HUMO.md` (checklist de pruebas por pantalla).
-- ✅ Build autocontenido y reproducible: `MantenimientoV.exe` + DLLs en `bin/Release`.
-- ⚠️ Single-file (Costura.Fody): **diferido**. El ejecutable se distribuye con sus DLLs al lado
-  (funciona y arranca). Para un solo `.exe`, restaurar Costura.Fody (paquetes Fody 6.8.2 +
-  Costura.Fody 5.7.0) y reactivar los imports en el `.csproj`; el `FodyWeavers.xml` ya existe.
-- ⬜ Verificación con un `d_*.txt` real y base de datos: fuera de este entorno (requiere el cliente).
+- ✅ Build autocontenido y reproducible.
+- ✅ **Single-file (Costura.Fody) habilitado**: paquetes Fody 6.8.2 + Costura.Fody 5.7.0 incluidos en
+  `src/ModuloAdicional/tools/` con rutas relativas en el `.csproj`. El `MantenimientoV.exe` embebe
+  sus dependencias y se ejecuta **solo**, sin DLLs al lado (verificado en carpeta limpia).
+- ✅ Verificación de arranque en cada compilación (la app abre y responde).
+- ☑️ Validación funcional con `d_*.txt` real + base de datos: **externa** — requiere el entorno del
+  cliente (no ejecutable en este entorno). El checklist `docs/PRUEBAS-HUMO.md` queda listo para ella.
 
 ---
 
