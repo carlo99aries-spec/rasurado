@@ -30,7 +30,18 @@ namespace ModuloAdicional
 			this.PanelMenuModulo.Resize += delegate { this.OrdenarMenuSuperior(); };
 			this.PanelConfiguracion.Resize += delegate { this.OrdenarMenuSuperior(); };
 			Theme.Apply(this);
-			this.Text = "MantenimientoV";
+			this.Text = "MantenimientoV" + Trial.SufijoTitulo();
+			// Segundo candado del trial: aquí ya hay conexión, así que Vigente()
+			// también valida contra la fecha del servidor SQL (atrasar el reloj
+			// de la PC no revive el periodo de prueba).
+			if (!Trial.Vigente())
+			{
+				base.Shown += delegate
+				{
+					Trial.AvisarVencido();
+					Application.Exit();
+				};
+			}
 			this.ConstruirSidebar();
 		}
 

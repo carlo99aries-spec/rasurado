@@ -451,6 +451,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Theme.cs" />
+    <Compile Include="Trial.cs" />
   </ItemGroup>
   <ItemGroup>
     </ItemGroup>

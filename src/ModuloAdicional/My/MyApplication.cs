@@ -38,6 +38,12 @@ namespace ModuloAdicional.My
 				Exception exu = ue.ExceptionObject as Exception;
 				try { System.IO.File.AppendAllText(System.IO.Path.Combine(Application.StartupPath, "error.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + (exu != null ? exu.ToString() : "desconocido") + Environment.NewLine); } catch { }
 			};
+			Trial.LeerArgumentos(Args);
+			if (!Trial.Vigente())
+			{
+				Trial.AvisarVencido();
+				return;
+			}
 			MyProject.Application.Run(Args);
 		}
 

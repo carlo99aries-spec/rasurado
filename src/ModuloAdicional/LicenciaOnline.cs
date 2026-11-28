@@ -123,6 +123,10 @@ namespace ModuloAdicional
         }
         public static bool MesActivo(int anio, int mes)
         {
+            // TRIAL INTERINO: mientras el hub de licencias no está en producción,
+            // las operaciones se permiten mientras el periodo de prueba esté
+            // vigente, sin consultar el hub. Al activar el hub: Trial.Activo = false.
+            if (Trial.Activo) { return Trial.Vigente(); }
             string tag = anio.ToString("0000") + "-" + mes.ToString("00");
             string nonce = Guid.NewGuid().ToString("N");
             string empresa = (Tools.strCte == null) ? "" : Tools.strCte.Trim();
