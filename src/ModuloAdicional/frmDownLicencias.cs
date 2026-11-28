@@ -210,7 +210,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex)
 			{
-				Interaction.MsgBox("No existe conexion con el Servidor Web , revisa tu conexion a internet!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("No hay conexión con el servidor web. Revisa tu conexión a internet.", MsgBoxStyle.OkOnly, null);
 			}
 		}
 
@@ -254,7 +254,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex)
 			{
-				Interaction.MsgBox("No existe conexion con el Servidor Web , revisa tu conexion a internet!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("No hay conexión con el servidor web. Revisa tu conexión a internet.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -303,7 +303,7 @@ namespace ModuloAdicional
 							}
 							catch (Exception ex2)
 							{
-								Interaction.MsgBox("No existe conexion con el Servidor Web , revisa tu conexion a internet!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay conexión con el servidor web. Revisa tu conexión a internet.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 						else
@@ -339,7 +339,7 @@ namespace ModuloAdicional
 							}
 							catch (Exception ex3)
 							{
-								Interaction.MsgBox("No existe conexion con el Servidor Web , revisa tu conexion a internet!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No hay conexión con el servidor web. Revisa tu conexión a internet.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 						sqlDataReader.Close();
@@ -381,7 +381,7 @@ namespace ModuloAdicional
 						}
 						catch (Exception ex4)
 						{
-							Interaction.MsgBox("No existe conexion con el Servidor Web , revisa tu conexion a internet!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("No hay conexión con el servidor web. Revisa tu conexión a internet.", MsgBoxStyle.OkOnly, null);
 						}
 					}
 				}
@@ -394,7 +394,7 @@ namespace ModuloAdicional
 					(enumerator as IDisposable).Dispose();
 				}
 			}
-			Interaction.MsgBox("Licencias descargadas correctamente!", MsgBoxStyle.OkOnly, null);
+			Interaction.MsgBox("Licencias descargadas correctamente.", MsgBoxStyle.OkOnly, null);
 			base.Close();
 		}
 

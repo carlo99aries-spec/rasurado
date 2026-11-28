@@ -1700,14 +1700,14 @@ namespace ModuloAdicional
 			bool flag = Operators.CompareString(this.txtDescripcionPerfil.Text, "", false) == 0;
 			if (flag)
 			{
-				Interaction.MsgBox("La descripcion no puede quedar vacia,ingresa al menos un caracter!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La descripción no puede quedar vacía. Ingresa al menos un carácter.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
 				bool flag2 = Operators.CompareString(this.valorvalidacion, this.txtDescripcionPerfil.Text, false) == 0;
 				if (flag2)
 				{
-					Interaction.MsgBox("Ya este un perfil con ese nombre, verifica la informacion!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Ya existe un perfil con ese nombre. Verifica la información.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
@@ -2609,63 +2609,63 @@ namespace ModuloAdicional
 			bool flag4 = Operators.CompareString(this.lblloging.Text, Tools.Encriptar(this.txtLogin.Text.Trim()), false) == 0;
 			if (flag4)
 			{
-				Interaction.MsgBox("No puedes utilizar este login,intenta con otro!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("No puedes usar este login. Intenta con otro.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
 				bool flag5 = Operators.CompareString(this.lblNombreusuario.Text, this.txtNombreUsuario.Text, false) == 0;
 				if (flag5)
 				{
-					Interaction.MsgBox("No puedes utilizar este nombre de usuario ,inteneta con otro!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("No puedes usar este nombre de usuario. Intenta con otro.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag6 = Operators.CompareString(this.lblcontrasena.Text, Tools.Encriptar(this.txtContrasena.Text.Trim()), false) == 0;
 					if (flag6)
 					{
-						Interaction.MsgBox("Esa contraseña con se puede asignar , intenta con otra!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("Esa contraseña no se puede asignar. Intenta con otra.", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag7 = Operators.CompareString(this.txtLogin.Text, "", false) == 0;
 						if (flag7)
 						{
-							Interaction.MsgBox("El campo login no puede quedar vacio", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("El campo login no puede quedar vacío", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{
 							bool flag8 = Operators.CompareString(this.txtNombreUsuario.Text, "", false) == 0;
 							if (flag8)
 							{
-								Interaction.MsgBox("El campo nombre de usario no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("El campo nombre de usuario no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 							}
 							else
 							{
 								bool flag9 = Operators.CompareString(this.txtContrasena.Text, "", false) == 0;
 								if (flag9)
 								{
-									Interaction.MsgBox("El campo contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+									Interaction.MsgBox("El campo contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 								}
 								else
 								{
 									bool flag10 = Operators.CompareString(this.txtconfirmarcontrasena.Text, "", false) == 0;
 									if (flag10)
 									{
-										Interaction.MsgBox("El campo confirmacion de la contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+										Interaction.MsgBox("El campo de confirmación de la contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 									}
 									else
 									{
 										bool flag11 = Operators.CompareString(this.ComboBox1.Text, "", false) == 0;
 										if (flag11)
 										{
-											Interaction.MsgBox("El campo perfil no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+											Interaction.MsgBox("El campo perfil no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 										}
 										else
 										{
 											bool flag12 = Operators.CompareString(this.txtContrasena.Text, this.txtconfirmarcontrasena.Text, false) != 0;
 											if (flag12)
 											{
-												Interaction.MsgBox("Las contraseñas no coinciden,verifica la informacion", MsgBoxStyle.OkOnly, null);
+												Interaction.MsgBox("Las contraseñas no coinciden. Verifica la información", MsgBoxStyle.OkOnly, null);
 											}
 											else
 											{
@@ -2773,28 +2773,28 @@ namespace ModuloAdicional
 				bool flag = Operators.CompareString(Tools.Encriptar(this.txtContrasena.Text.Trim()), Tools.Encriptar(this.txtconfirmarcontrasena.Text.Trim()), false) != 0;
 				if (flag)
 				{
-					Interaction.MsgBox("Las contraseñas no coinciden,verifica la informacion!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Las contraseñas no coinciden. Verifica la información!", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag2 = Operators.CompareString(this.txtLogin.Text, "", false) == 0;
 					if (flag2)
 					{
-						Interaction.MsgBox("El campo login no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("El campo login no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag3 = Operators.CompareString(this.txtContrasena.Text, "", false) == 0;
 						if (flag3)
 						{
-							Interaction.MsgBox("El campo contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("El campo contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{
 							bool flag4 = Operators.CompareString(this.txtconfirmarcontrasena.Text, "", false) == 0;
 							if (flag4)
 							{
-								Interaction.MsgBox("El campo confirmacion de la contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("El campo de confirmación de la contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 							}
 							else
 							{
@@ -2908,28 +2908,28 @@ namespace ModuloAdicional
 			bool flag = Operators.CompareString(this.txtCambiarContrasena.Text, "", false) == 0;
 			if (flag)
 			{
-				Interaction.MsgBox("El campo contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("El campo contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
 				bool flag2 = Operators.CompareString(this.txtCambiarContrasenaConfirmar.Text, "", false) == 0;
 				if (flag2)
 				{
-					Interaction.MsgBox("El campo confirmacion de la contraseña no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("El campo de confirmación de la contraseña no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag3 = Operators.CompareString(this.txtCambiarContrasena.Text, this.txtCambiarContrasenaConfirmar.Text, false) != 0;
 					if (flag3)
 					{
-						Interaction.MsgBox("Las contraseñas no coinciden,verifica la informacion!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("Las contraseñas no coinciden. Verifica la información!", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag4 = Operators.CompareString(this.txtCambiarContrasena.Text, this.passwordcambiar, false) == 0;
 						if (flag4)
 						{
-							Interaction.MsgBox("Esa contraseña con se puede asignar , intenta con otra!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("Esa contraseña no se puede asignar. Intenta con otra.", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{

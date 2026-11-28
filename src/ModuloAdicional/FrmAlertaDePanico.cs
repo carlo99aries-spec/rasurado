@@ -255,7 +255,7 @@ namespace ModuloAdicional
 				sqlQuery_Conn.execQuery_conn(text);
 				text = "delete from ProductosEliminar";
 				sqlQuery_Conn.execQuery_conn(text);
-				Interaction.MsgBox("Proceso Finalizado!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Proceso finalizado.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
@@ -289,7 +289,7 @@ namespace ModuloAdicional
 				sqlQuery.execQuery(text);
 				text = "Delete from turnos";
 				sqlQuery.execQuery(text);
-				Interaction.MsgBox("Proceso Finalizado!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Proceso finalizado.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
@@ -315,7 +315,7 @@ namespace ModuloAdicional
 				sqlQuery.execQuery(text);
 				text = "Delete Table VentasModulo";
 				sqlQuery.execQuery(text);
-				Interaction.MsgBox("Proceso Finalizado!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Proceso finalizado.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{

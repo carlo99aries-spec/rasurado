@@ -249,7 +249,7 @@ namespace ModuloAdicional
 				this.lblAutoFacturaActivo.Visible = false;
 				this.btnActivar.Visible = false;
 				this.btnDescativar.Visible = false;
-				Interaction.MsgBox("La Autofactura no esta configurada, para utilizar esta funcion es necesario activarla en el Software para Restaurantes!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La autofactura no está configurada. Para usarla, actívala en el software del restaurante.", MsgBoxStyle.OkOnly, null);
 			}
 			sqlDataReader.Close();
 		}
@@ -284,7 +284,7 @@ namespace ModuloAdicional
 			this.lblAutoFacturaDesactivado.Visible = true;
 			this.btnActivar.Visible = true;
 			this.btnDescativar.Visible = false;
-			Interaction.MsgBox("Ya puedes facturar desde el sistema POS > Ventas > Facturacion", MsgBoxStyle.OkOnly, null);
+			Interaction.MsgBox("Ya puedes facturar desde el sistema POS > Ventas > Facturación", MsgBoxStyle.OkOnly, null);
 		}
 	}
 }

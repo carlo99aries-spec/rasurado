@@ -484,28 +484,28 @@ namespace ModuloAdicional
 			bool flag = Operators.CompareString(this.txtWebmail.Text, "", false) == 0;
 			if (flag)
 			{
-				Interaction.MsgBox("Ingresa el nombre del servidor!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Ingresa el nombre del servidor.", MsgBoxStyle.OkOnly, null);
 			}
 			else
 			{
 				bool flag2 = Operators.CompareString(this.txtPuerto.Text, "", false) == 0;
 				if (flag2)
 				{
-					Interaction.MsgBox("Ingresa el puerto del servidor!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Ingresa el puerto del servidor.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag3 = Operators.CompareString(this.txtEmail.Text, "", false) == 0;
 					if (flag3)
 					{
-						Interaction.MsgBox("Ingresa el correo electronico!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("Ingresa el correo electrónico.", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag4 = Operators.CompareString(this.txtDestinatario.Text, "", false) == 0;
 						if (flag4)
 						{
-							Interaction.MsgBox("Ingresa el destinatario!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("Ingresa el destinatario.", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{
@@ -525,7 +525,7 @@ namespace ModuloAdicional
 							{
 								smtpClient.Send(mailMessage);
 								this.Button1.Enabled = true;
-								Interaction.MsgBox("Correo de prueba enviado correctamente, verifica tu Bandeja de Entrada!", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("Correo de prueba enviado. Revisa tu bandeja de entrada.", MsgBoxStyle.OkOnly, null);
 								this.txtDestinatario.Enabled = false;
 								this.txtEmail.Enabled = false;
 								this.txtPassword.Enabled = false;
@@ -535,7 +535,7 @@ namespace ModuloAdicional
 							}
 							catch (Exception ex)
 							{
-								Interaction.MsgBox("No pudimos conectarnos con tu servidor,revisa la configuracion.", MsgBoxStyle.OkOnly, null);
+								Interaction.MsgBox("No pudimos conectar con tu servidor. Revisa la configuración.", MsgBoxStyle.OkOnly, null);
 							}
 						}
 					}
@@ -562,7 +562,7 @@ namespace ModuloAdicional
 				"'"
 			});
 			sqlQuery_Conn.execQuery_conn(text);
-			Interaction.MsgBox("Correo Almacenado para recibir las Alertas Automaticas!", MsgBoxStyle.OkOnly, null);
+			Interaction.MsgBox("Correo guardado para recibir las alertas automáticas.", MsgBoxStyle.OkOnly, null);
 			base.Close();
 		}
 

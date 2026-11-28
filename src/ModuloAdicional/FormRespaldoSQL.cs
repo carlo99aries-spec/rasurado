@@ -751,7 +751,7 @@ namespace ModuloAdicional
 				}
 				catch (Exception ex)
 				{
-					Interaction.MsgBox("No existe conexion con el servidor", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("No existe conexión con el servidor", MsgBoxStyle.OkOnly, null);
 				}
 				Interaction.MsgBox(("La Copia de Seguridad se hizo correctamente!\r\nBase de datos respaldada : " + this.cboBaseDatos.Text) ?? "", MsgBoxStyle.OkOnly, null);
 				sqlConnection.Close();
@@ -812,7 +812,7 @@ namespace ModuloAdicional
 				}
 				catch (Exception ex2)
 				{
-					Interaction.MsgBox("No existe conexion con el servidor", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("No existe conexión con el servidor", MsgBoxStyle.OkOnly, null);
 				}
 				Interaction.MsgBox(("La Copia de Seguridad se hizo correctamente!\r\nBase de datos respaldada : " + this.cboBaseDatos.Text) ?? "", MsgBoxStyle.OkOnly, null);
 				sqlConnection2.Close();
@@ -1011,6 +1011,7 @@ namespace ModuloAdicional
 		// Token: 0x060001C3 RID: 451 RVA: 0x00020F0C File Offset: 0x0001F30C
 		private void btnRecuperar_Click(object sender, EventArgs e)
 		{
+			if (Interaction.MsgBox("Se restaurará la base de datos \"" + this.cboBaseDatos.Text + "\" y se SOBRESCRIBIRÁ su contenido actual con el respaldo seleccionado. Esta acción no se puede deshacer. ¿Deseas continuar?", MsgBoxStyle.YesNo | MsgBoxStyle.Critical | MsgBoxStyle.DefaultButton2, "Restaurar base de datos") != MsgBoxResult.Yes) { return; }
 			SqlConnection sqlConnection = new SqlConnection(string.Concat(new string[]
 			{
 				"Server = ",

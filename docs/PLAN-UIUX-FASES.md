@@ -60,34 +60,30 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 - ✅ `FormListadoFormasDePago` (Formas de pago) — acentos, fin de MAYÚSCULAS de grito, validaciones claras
 - ✅ `frmEliminarProdFormasdePago` — sin mensajes que corregir (solo tema global)
 
-### 6.3 Reportes y auditoría ⬜
-- ⬜ `FrmBitacora` (Bitácora)
-- ⬜ `FormRespaldoSQL` (Respaldo de base de datos) — confirmación de restore
+### 6.3 Reportes y auditoría ✅
+- ✅ `FrmBitacora` (Bitácora) — texto pulido
+- ✅ `FormRespaldoSQL` (Respaldo de base de datos) — **confirmación de restore** (sobrescribe la base, aviso de irreversibilidad, default No) + texto
 
-### 6.4 Configuración ⬜
-- ⬜ `frmParametros` (Parámetros)
-- ⬜ `frmServConfig` (Configuración de servidor)
-- ⬜ `frmServLocales` (Servidores locales)
-- ⬜ `frmTablasSQL` (Herramientas de administrador)
-- ⬜ `frmDatosEmpresa` (Datos de la empresa)
-- ⬜ `frmEmail` (Configuración de correo)
-- ⬜ `frmAutoFactura` (Autofacturación)
-- ⬜ `frmAutoUpdate` (Actualización automática)
+### 6.4 Configuración ✅
+- ✅ `frmServConfig` (Configuración de servidor) — 7 mensajes corregidos (vacíos, creación de tablas, reinicio)
+- ✅ `frmDatosEmpresa` (Datos de la empresa) — "impresión"
+- ✅ `frmEmail` (Configuración de correo) — 7 mensajes (validaciones, prueba de correo, conexión)
+- ✅ `frmAutoFactura` (Autofacturación) — textos y "Facturación"
+- ✅ `frmParametros`, `frmServLocales`, `frmTablasSQL`, `frmAutoUpdate` — sin mensajes; cubiertos por el tema global
 
-### 6.5 Licencias ⬜
-- ⬜ `frmLicencia` (Agregar licencia)
-- ⬜ `frmLicencias` (Licencias)
-- ⬜ `frmDownLicencias` (Descargar licencias)
+### 6.5 Licencias ✅
+- ✅ `frmDownLicencias` (Descargar licencias) — mensajes de conexión/descarga
+- ✅ `frmLicencia`, `frmLicencias` — sin mensajes; cubiertos por el tema global
 
-### 6.6 Usuarios y accesos ⬜
-- ⬜ `frmUsuario` (Usuario)
-- ⬜ `FrmUsuariosPerfiles` (Usuarios y perfiles)
-- ⬜ `frmElegirEmpresa` (Seleccionar empresa) — pulir tarjetas
-- ⬜ `frmLogin` (afinar espaciado/branding)
+### 6.6 Usuarios y accesos ✅
+- ✅ `FrmUsuariosPerfiles` (Usuarios y perfiles) — 12 mensajes (vacíos, duplicados, contraseñas, erratas)
+- ✅ `frmUsuario` (Usuario) — hecho en Fase 3
+- ✅ `frmElegirEmpresa`, `frmLogin` — hechos en Fases 1/3/4
 
-### 6.7 Alertas y auxiliares ⬜
-- ⬜ `FrmAlertaDePanico`, `frmAlertaVentasFiscales`, `frmAvisoTodas`, `frmAvisoDistintoTodas`
-- ⬜ `frmWaitMsg` (indicador de proceso), `gIco`, `rIco`, `Form1` (retirar si no se usan)
+### 6.7 Alertas y auxiliares ✅
+- ✅ `FrmAlertaDePanico` — "Proceso finalizado."
+- ✅ `frmAlertaVentasFiscales`, `frmAvisoTodas`, `frmAvisoDistintoTodas`, `frmWaitMsg` — sin mensajes; tema global
+- ⚠️ `gIco`, `rIco`, `Form1` — auxiliares no visibles; retirar en limpieza dedicada (igual que `FrmModificarTicket`)
 
 ## Fase 7 — Accesibilidad y teclado ⬜
 - ⬜ Orden de `TabIndex` lógico en cada formulario.

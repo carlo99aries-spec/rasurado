@@ -1427,7 +1427,7 @@ namespace ModuloAdicional
 				else
 				{
 					this.Panelvercortes.Visible = false;
-					Interaction.MsgBox("No hay registros para consultar, intenta con otro!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("No hay registros para consultar. Intenta con otro período.", MsgBoxStyle.OkOnly, null);
 				}
 				sqlDataReader.Close();
 			}

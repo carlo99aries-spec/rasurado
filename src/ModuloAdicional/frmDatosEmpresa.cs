@@ -1884,7 +1884,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex)
 			{
-				Interaction.MsgBox("Error de impresion", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Error de impresión", MsgBoxStyle.OkOnly, null);
 			}
 		}
 

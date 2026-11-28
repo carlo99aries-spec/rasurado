@@ -2022,17 +2022,17 @@ namespace ModuloAdicional
 			bool flag = (Operators.CompareString(this.txtCte.Text, "", false) == 0) & (Operators.CompareString(this.txtID.Text, "", false) == 0);
 			if (flag)
 			{
-				Interaction.MsgBox("Los campos Cliente e ID no pueden quedar vacios!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("Los campos Cliente e ID no pueden quedar vacíos.", MsgBoxStyle.OkOnly, null);
 			}
 			bool flag2 = Operators.CompareString(this.txtCte.Text, "", false) == 0;
 			if (flag2)
 			{
-				Interaction.MsgBox("El campo Cliente no pueden quedar vacio!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("El campo Cliente no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 			}
 			bool flag3 = Operators.CompareString(this.txtID.Text, "", false) == 0;
 			if (flag3)
 			{
-				Interaction.MsgBox("El campo ID no pueden quedar vacio!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("El campo ID no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 			}
 			bool flag4 = (Operators.CompareString(this.txtCte.Text, "", false) != 0) & (Operators.CompareString(this.txtID.Text, "", false) != 0);
 			checked
@@ -2067,7 +2067,7 @@ namespace ModuloAdicional
 									}
 								}
 							}
-							Interaction.MsgBox("Estacion configurada exitosamente,el Modulo se cerrara automaticamenete\r\nes necesario ejecutarlo nuevamente!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("Estación configurada correctamente. El módulo se cerrará automáticamente\r\nVuelve a ejecutarlo.", MsgBoxStyle.OkOnly, null);
 							string text3 = "d_" + text + ".txt";
 							string[] array = new string[]
 							{
@@ -2265,7 +2265,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex2)
 			{
-				Interaction.MsgBox("La tabla D ya existe en la base de datos!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla D ya existe en la base de datos.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2317,7 +2317,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex4)
 			{
-				Interaction.MsgBox("La tabla G no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla G no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2343,7 +2343,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex5)
 			{
-				Interaction.MsgBox("La tabla FP no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla FP no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2369,7 +2369,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex6)
 			{
-				Interaction.MsgBox("La tabla VentasModulo no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla VentasModulo no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2395,7 +2395,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex7)
 			{
-				Interaction.MsgBox("La tabla Pm no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla Pm no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2421,7 +2421,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex8)
 			{
-				Interaction.MsgBox("La tabla Aa no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla Aa no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2447,7 +2447,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex9)
 			{
-				Interaction.MsgBox("La tabla E no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla E no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2473,7 +2473,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex10)
 			{
-				Interaction.MsgBox("La tabla Bb no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla Bb no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2499,7 +2499,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex11)
 			{
-				Interaction.MsgBox("La tabla F no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla F no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2525,7 +2525,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex12)
 			{
-				Interaction.MsgBox("La tabla C no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla C no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2551,7 +2551,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex13)
 			{
-				Interaction.MsgBox("La tabla L no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla L no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2577,7 +2577,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex14)
 			{
-				Interaction.MsgBox("La tabla M no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla M no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2603,7 +2603,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex15)
 			{
-				Interaction.MsgBox("La tabla FF no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla FF no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			try
 			{
@@ -2629,7 +2629,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex16)
 			{
-				Interaction.MsgBox("La tabla N no se pudo crear en la base de datos,contacta a tu administrador de sistema!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La tabla N no se pudo crear en la base de datos. Contacta a tu administrador del sistema.", MsgBoxStyle.OkOnly, null);
 			}
 			this.btnGuardarConexion.Enabled = true;
 			this.GroupBox_ConexionSQL.Enabled = false;
