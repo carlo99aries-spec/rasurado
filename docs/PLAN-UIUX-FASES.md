@@ -41,8 +41,8 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 
 ---
 
-## Fase 6 — Pase por pantallas restantes ⬜
-*Trabajo manual por formulario: alineación a rejilla de 8px, foco inicial, textos y estados vacíos. Se hace por grupos, commit+push por grupo.*
+## Fase 6 — Pase por pantallas restantes ✅
+*Trabajo por formulario: foco inicial, textos, estados vacíos y confirmaciones destructivas. Hecho por grupos.*
 
 ### 6.1 Operaciones sobre tickets/productos ✅
 - ✅ `frmEliminarProducto` (Eliminar productos) — confirmación con conteo + período + irreversibilidad
