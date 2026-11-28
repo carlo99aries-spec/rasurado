@@ -201,6 +201,10 @@ namespace ModuloAdicional
 		// Token: 0x060014F9 RID: 5369 RVA: 0x00187DC0 File Offset: 0x001861C0
 		public static bool ValidaLicencia()
 		{
+			// TRIAL INTERINO: con el periodo de prueba vigente la licencia se da
+			// por buena para que los módulos se habiliten sin códigos instalados.
+			// Al liberar el hub de licencias: Trial.Activo = false.
+			if (Trial.Activo) { return Trial.Vigente(); }
 			bool flag = Tools.licencia.Length == 0;
 			bool flag2;
 			if (flag)

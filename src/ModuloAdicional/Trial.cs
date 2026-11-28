@@ -102,6 +102,88 @@ namespace ModuloAdicional
 			catch { }
 		}
 
+		// ------------------------------------------------------------
+		// Catálogo demo: los filtros de Año/Mes de todos los módulos se
+		// llenan desde la tabla G (códigos de licencia). En el trial G está
+		// vacía, así que aquí se siembran filas demo (código "TRIAL") para
+		// los años con datos del restaurante × los 12 meses. Es idempotente:
+		// solo inserta las combinaciones que falten.
+		// Limpieza al liberar el hub:  DELETE FROM G WHERE a = <Encriptar("TRIAL")>
+		// ------------------------------------------------------------
+		public static void AsegurarCatalogoDemo()
+		{
+			try
+			{
+				if (!Activo || !Vigente()) { return; }
+				SqlQuery_Conn q = new SqlQuery_Conn();
+				System.Data.SqlClient.SqlDataReader r =
+					q.execReader_conn("select b, c from G") as System.Data.SqlClient.SqlDataReader;
+				if (r == null) { return; }
+				System.Collections.Generic.HashSet<string> existentes =
+					new System.Collections.Generic.HashSet<string>(StringComparer.Ordinal);
+				while (r.Read())
+				{
+					string b0 = (r[0] == null) ? "" : r[0].ToString().Trim();
+					string c0 = (r[1] == null) ? "" : r[1].ToString().Trim();
+					existentes.Add(b0 + "|" + c0);
+				}
+				r.Close();
+
+				int desde, hasta;
+				RangoAnios(out desde, out hasta);
+
+				string[] meses = { "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+					"Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" };
+				string codigo = Tools.Encriptar("TRIAL");
+				System.Text.StringBuilder sb = new System.Text.StringBuilder();
+				int n = 0;
+				for (int a = desde; a <= hasta; a++)
+				{
+					string bEnc = Tools.Encriptar(a.ToString(CultureInfo.InvariantCulture));
+					for (int m = 0; m < meses.Length; m++)
+					{
+						string cEnc = Tools.Encriptar(meses[m]);
+						if (existentes.Contains(bEnc + "|" + cEnc)) { continue; }
+						sb.Append("INSERT INTO G (a,b,c) VALUES ('")
+						  .Append(codigo).Append("','").Append(bEnc).Append("','").Append(cEnc).Append("');");
+						n++;
+					}
+				}
+				if (n > 0) { q.execQuery_conn(sb.ToString()); }
+			}
+			catch { }
+		}
+
+		// Años a sembrar: los que tienen datos en el restaurante (cheques),
+		// siempre incluyendo el año en curso; si no se puede leer, los
+		// últimos 8 años. El rango se acota a 15 años por sanidad.
+		private static void RangoAnios(out int desde, out int hasta)
+		{
+			int actual = DateTime.Now.Year;
+			desde = actual - 7;
+			hasta = actual;
+			try
+			{
+				System.Data.SqlClient.SqlDataReader r =
+					new SqlQuery().execReader("select min(year(fecha)), max(year(fecha)) from cheques")
+					as System.Data.SqlClient.SqlDataReader;
+				if (r != null)
+				{
+					if (r.Read())
+					{
+						if (!r.IsDBNull(0))
+						{
+							int mn = Convert.ToInt32(r[0]);
+							if (mn >= 2000 && mn <= actual) { desde = mn; }
+						}
+					}
+					r.Close();
+				}
+			}
+			catch { }
+			if (hasta - desde > 14) { desde = hasta - 14; }
+		}
+
 		private static DateTime? FechaServidorSql()
 		{
 			try

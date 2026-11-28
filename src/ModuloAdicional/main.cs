@@ -42,6 +42,12 @@ namespace ModuloAdicional
 					Application.Exit();
 				};
 			}
+			else
+			{
+				// Siembra el catálogo demo (tabla G) para que los filtros de
+				// Año/Mes de todos los módulos estén disponibles durante el trial.
+				Trial.AsegurarCatalogoDemo();
+			}
 			this.ConstruirSidebar();
 		}
 
