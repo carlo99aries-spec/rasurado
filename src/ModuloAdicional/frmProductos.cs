@@ -235,7 +235,7 @@ namespace ModuloAdicional
 				bool flag = !sqlDataReader.HasRows;
 				if (flag)
 				{
-					Interaction.MsgBox("No puedes salir de esta pantalla sin guardar un producto!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("No puedes salir sin guardar el producto.", MsgBoxStyle.OkOnly, null);
 				}
 			}
 			sqlDataReader.Close();
@@ -405,7 +405,7 @@ namespace ModuloAdicional
 					(enumerator as IDisposable).Dispose();
 				}
 			}
-			Interaction.MsgBox("Producto guardado exitosamente!", MsgBoxStyle.OkOnly, null);
+			Interaction.MsgBox("Producto guardado correctamente.", MsgBoxStyle.OkOnly, null);
 			base.Close();
 			MyProject.Forms.main.PanelConfiguracion.Enabled = true;
 		}

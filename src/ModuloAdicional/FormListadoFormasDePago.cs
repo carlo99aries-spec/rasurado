@@ -467,7 +467,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex)
 			{
-				Interaction.MsgBox("El valor IMPORTE tiene que ser numerico!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("El importe debe ser un número.", MsgBoxStyle.OkOnly, null);
 				return;
 			}
 			try
@@ -480,7 +480,7 @@ namespace ModuloAdicional
 			}
 			catch (Exception ex2)
 			{
-				Interaction.MsgBox("El valor PROPINA tiene que ser numerico!!", MsgBoxStyle.OkOnly, null);
+				Interaction.MsgBox("La propina debe ser un número.", MsgBoxStyle.OkOnly, null);
 				return;
 			}
 			double num3 = num + num2;
@@ -571,21 +571,21 @@ namespace ModuloAdicional
 				bool flag2 = (num3 <= 0.0) & (num4 != 0.0);
 				if (flag2)
 				{
-					Interaction.MsgBox("Captura los IMPORTES de la Cuenta en el listado de Formas de Pago!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Captura los importes de la cuenta en el listado de formas de pago.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag3 = num2 < 0.0;
 					if (flag3)
 					{
-						Interaction.MsgBox("El SALDO debe ser igual a 0!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("El saldo debe ser igual a 0.", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag4 = Math.Abs(num4 - num3) > 0.009;
 						if (flag4)
 						{
-							Interaction.MsgBox("La suma de los  IMPORTES de las formas de Pago debe ser igual al TOTAL de la cuenta!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("La suma de los importes de las formas de pago debe ser igual al total de la cuenta.", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{
@@ -956,21 +956,21 @@ namespace ModuloAdicional
 				bool flag28 = (num3 <= 0.0) & (num4 != 0.0);
 				if (flag28)
 				{
-					Interaction.MsgBox("Captura los IMPORTES de la Cuenta en el listado de Formas de Pago!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("Captura los importes de la cuenta en el listado de formas de pago.", MsgBoxStyle.OkOnly, null);
 				}
 				else
 				{
 					bool flag29 = num2 < 0.0;
 					if (flag29)
 					{
-						Interaction.MsgBox("El SALDO debe ser igual a 0!", MsgBoxStyle.OkOnly, null);
+						Interaction.MsgBox("El saldo debe ser igual a 0.", MsgBoxStyle.OkOnly, null);
 					}
 					else
 					{
 						bool flag30 = Math.Abs(num4 - num3) > 0.009;
 						if (flag30)
 						{
-							Interaction.MsgBox("La suma de los  IMPORTES de las formas de Pago debe ser igual al TOTAL de la cuenta!", MsgBoxStyle.OkOnly, null);
+							Interaction.MsgBox("La suma de los importes de las formas de pago debe ser igual al total de la cuenta.", MsgBoxStyle.OkOnly, null);
 						}
 						else
 						{
@@ -1336,7 +1336,7 @@ namespace ModuloAdicional
 				bool flag2 = string.IsNullOrEmpty(e.FormattedValue.ToString());
 				if (flag2)
 				{
-					Interaction.MsgBox("El importe no puede quedar vacio!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("El importe no puede quedar vacío.", MsgBoxStyle.OkOnly, null);
 					e.Cancel = true;
 					return;
 				}
@@ -1348,7 +1348,7 @@ namespace ModuloAdicional
 				bool flag4 = string.IsNullOrEmpty(e.FormattedValue.ToString());
 				if (flag4)
 				{
-					Interaction.MsgBox("La Propina no puede quedar vacia!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("La propina no puede quedar vacía.", MsgBoxStyle.OkOnly, null);
 					e.Cancel = true;
 					return;
 				}
@@ -1373,7 +1373,7 @@ namespace ModuloAdicional
 				bool flag8 = Operators.ConditionalCompareObjectLess(e.FormattedValue, 0, false);
 				if (flag8)
 				{
-					Interaction.MsgBox("Valor invalido columna : Importe - Ingresa un valor igual o  mayor a 0!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("El importe debe ser igual o mayor a 0.", MsgBoxStyle.OkOnly, null);
 					e.Cancel = true;
 					return;
 				}
@@ -1397,7 +1397,7 @@ namespace ModuloAdicional
 				bool flag12 = Operators.ConditionalCompareObjectLess(e.FormattedValue, 0, false);
 				if (flag12)
 				{
-					Interaction.MsgBox("Valor invalido columna : Propina - Ingresa un valor igual o  mayor a 0!", MsgBoxStyle.OkOnly, null);
+					Interaction.MsgBox("La propina debe ser igual o mayor a 0.", MsgBoxStyle.OkOnly, null);
 					e.Cancel = true;
 				}
 			}

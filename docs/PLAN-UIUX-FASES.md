@@ -55,10 +55,10 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
   No se borra aún porque está enganchado al factory autogenerado `My/MyProject.cs`.
   Retirar en una pasada de limpieza dedicada (quitar 3 archivos + entradas en `.csproj` + miembros en `MyProject.cs`).
 
-### 6.2 Catálogos y formas de pago ⬜
-- ⬜ `frmProductos` (Productos)
-- ⬜ `FormListadoFormasDePago` (Formas de pago)
-- ⬜ `frmEliminarProdFormasdePago`
+### 6.2 Catálogos y formas de pago ✅
+- ✅ `frmProductos` (Productos) — mensajes pulidos
+- ✅ `FormListadoFormasDePago` (Formas de pago) — acentos, fin de MAYÚSCULAS de grito, validaciones claras
+- ✅ `frmEliminarProdFormasdePago` — sin mensajes que corregir (solo tema global)
 
 ### 6.3 Reportes y auditoría ⬜
 - ⬜ `FrmBitacora` (Bitácora)
