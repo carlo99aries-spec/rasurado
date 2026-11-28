@@ -1,0 +1,108 @@
+# Plan UI/UX por fases — MantenimientoV
+
+**Objetivo:** llevar el sistema a un 10/10 de UI/UX de forma segura, compilando y subiendo tras cada cambio.
+Fecha: 2026-11-27 · Base: v2.5.6
+
+Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
+
+---
+
+## Fase 0 — Base técnica ✅
+*Pre-requisito para poder compilar y versionar.*
+- ✅ Proyecto autocontenido: dependencias en `refs/`, rutas relativas (sin rutas de otra máquina).
+- ✅ Build reproducible con MSBuild + reference assemblies .NET 4.8.
+- ✅ Repositorio Git + remoto `origin` (rama `main`).
+- ✅ `.gitignore` que protege `bin/`, `obj/`, `d_*.txt` (credenciales) y llaves privadas.
+- ✅ Regla: commit + push tras cada cambio coherente.
+
+## Fase 1 — Coherencia visual ✅
+- ✅ Tema aplicado a las 39 pantallas (antes solo 3).
+- ✅ Títulos de ventana legibles (fin de `frmLogin`, `Gestor POS`, `Herramientas Admimistror`, `Form1`).
+- ✅ Identidad única "MantenimientoV"; `AssemblyInfo` corregido (versión, empresa, copyright, descripción).
+- ✅ Un solo ícono de aplicación propagado a todas las ventanas.
+
+## Fase 2 — Tipografía ✅
+- ✅ Cambio global a **Segoe UI** conservando tamaños (sin romper layouts).
+
+## Fase 3 — Riesgo y voz ✅
+- ✅ Colores semánticos (peligro/advertencia/éxito/neutro) en `Theme`.
+- ✅ Botones por rol: destructivo en rojo, secundario neutro, primario violeta.
+- ✅ Mensajes reescritos (acentos, tono, sin texto heredado "Alumno").
+
+## Fase 4 — Pulido global ✅
+- ✅ Tablas: encabezado violeta, filas de 26px, filas alternas, padding, líneas suaves.
+- ✅ Botones: hover consistente y cursor de mano.
+- ✅ Login: Enter = Entrar y foco inicial en usuario.
+
+## Fase 5 — Pase por pantallas críticas ✅
+- ✅ **Eliminar Folios** (`frmEMPF`): confirmación con conteo de folios + período + aviso de irreversibilidad; botón por defecto en No.
+- ✅ **Modificar Ticket** (`FormModificarTicket`): estado vacío y mensajes pulidos.
+- ✅ **Reportes** (`frmReportes`): mensajes de "sin registros" corregidos.
+
+---
+
+## Fase 6 — Pase por pantallas restantes ⬜
+*Trabajo manual por formulario: alineación a rejilla de 8px, foco inicial, textos y estados vacíos. Se hace por grupos, commit+push por grupo.*
+
+### 6.1 Operaciones sobre tickets/productos ⬜
+- ⬜ `frmEditarTurnos` (Editar turnos)
+- ⬜ `frmEliminarProducto` (Eliminar productos) — confirmación con conteo
+- ⬜ `frmEliminar1Producto` (Reemplazar un producto)
+- ⬜ `FrmRemplazarProductos` (Sustituir productos) — confirmación con conteo
+- ⬜ `frmImprimir_Tickets` (Imprimir tickets)
+- ⬜ `frmEditarTicketvb` (Editar ticket)
+- ⬜ Revisar duplicado `FrmModificarTicket` vs `FormModificarTicket` (unificar o retirar)
+
+### 6.2 Catálogos y formas de pago ⬜
+- ⬜ `frmProductos` (Productos)
+- ⬜ `FormListadoFormasDePago` (Formas de pago)
+- ⬜ `frmEliminarProdFormasdePago`
+
+### 6.3 Reportes y auditoría ⬜
+- ⬜ `FrmBitacora` (Bitácora)
+- ⬜ `FormRespaldoSQL` (Respaldo de base de datos) — confirmación de restore
+
+### 6.4 Configuración ⬜
+- ⬜ `frmParametros` (Parámetros)
+- ⬜ `frmServConfig` (Configuración de servidor)
+- ⬜ `frmServLocales` (Servidores locales)
+- ⬜ `frmTablasSQL` (Herramientas de administrador)
+- ⬜ `frmDatosEmpresa` (Datos de la empresa)
+- ⬜ `frmEmail` (Configuración de correo)
+- ⬜ `frmAutoFactura` (Autofacturación)
+- ⬜ `frmAutoUpdate` (Actualización automática)
+
+### 6.5 Licencias ⬜
+- ⬜ `frmLicencia` (Agregar licencia)
+- ⬜ `frmLicencias` (Licencias)
+- ⬜ `frmDownLicencias` (Descargar licencias)
+
+### 6.6 Usuarios y accesos ⬜
+- ⬜ `frmUsuario` (Usuario)
+- ⬜ `FrmUsuariosPerfiles` (Usuarios y perfiles)
+- ⬜ `frmElegirEmpresa` (Seleccionar empresa) — pulir tarjetas
+- ⬜ `frmLogin` (afinar espaciado/branding)
+
+### 6.7 Alertas y auxiliares ⬜
+- ⬜ `FrmAlertaDePanico`, `frmAlertaVentasFiscales`, `frmAvisoTodas`, `frmAvisoDistintoTodas`
+- ⬜ `frmWaitMsg` (indicador de proceso), `gIco`, `rIco`, `Form1` (retirar si no se usan)
+
+## Fase 7 — Accesibilidad y teclado ⬜
+- ⬜ Orden de `TabIndex` lógico en cada formulario.
+- ⬜ Enter = acción primaria, Esc = cerrar, foco inicial en el primer campo.
+- ⬜ Contraste AA verificado; tamaño mínimo 10pt en texto de trabajo.
+- ⬜ Tooltips reales en los botones (hoy existen los `ToolTip_*` vacíos).
+
+## Fase 8 — Empaquetado y entrega ⬜
+- ⬜ Restaurar empaquetado single-file (Costura.Fody) para distribuir un solo `.exe`.
+- ⬜ `README.md` en la raíz del repositorio.
+- ⬜ Checklist de pruebas de humo por pantalla (abrir, consultar, cancelar, salir).
+- ⬜ Verificación con un `d_*.txt` real y base de datos (fuera de este entorno).
+
+---
+
+## Cómo se trabaja cada fase
+1. Cambios acotados por grupo de pantallas.
+2. Compilar (MSBuild, debe quedar en EXIT 0).
+3. Verificar que el ejecutable arranca.
+4. `commit` + `push` con mensaje descriptivo.
