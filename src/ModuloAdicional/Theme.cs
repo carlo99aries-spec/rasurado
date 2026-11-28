@@ -93,6 +93,40 @@ namespace ModuloAdicional
 			return s.ToLowerInvariant().Replace(" ", "").Replace("\r", "").Replace("\n", "");
 		}
 
+		// Encabezado de página moderno (título + subtítulo). Mete el contenido existente en un panel
+		// Fill y coloca el encabezado Top encima: preserva posiciones y desplaza todo parejo.
+		public static void AgregarEncabezado(Form f, string titulo, string subtitulo)
+		{
+			try
+			{
+				const int H = 58;
+				Panel content = new Panel();
+				content.Dock = DockStyle.Fill; content.BackColor = Fondo;
+				Control[] kids = new Control[f.Controls.Count];
+				f.Controls.CopyTo(kids, 0);
+				foreach (Control c in kids) { content.Controls.Add(c); }
+
+				Panel head = new Panel();
+				head.Dock = DockStyle.Top; head.Height = H; head.BackColor = Panel;
+				Label t = new Label();
+				t.Text = titulo; t.AutoSize = true; t.Location = new Point(18, 9);
+				t.Font = new Font(Fuente, 15f, FontStyle.Bold); t.ForeColor = Texto; t.BackColor = Color.Transparent;
+				head.Controls.Add(t);
+				if (!string.IsNullOrEmpty(subtitulo))
+				{
+					Label s = new Label();
+					s.Text = subtitulo; s.AutoSize = true; s.Location = new Point(20, 35);
+					s.Font = new Font(Fuente, 9f); s.ForeColor = Muted; s.BackColor = Color.Transparent;
+					head.Controls.Add(s);
+				}
+				f.Controls.Add(content);
+				f.Controls.Add(head);
+				content.BringToFront();
+				head.BringToFront();
+			}
+			catch { }
+		}
+
 		private static bool EsDestructivo(Control c)
 		{
 			string s = Norm(c, true);
