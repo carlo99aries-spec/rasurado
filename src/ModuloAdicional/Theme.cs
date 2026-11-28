@@ -1,0 +1,166 @@
+﻿using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace ModuloAdicional
+{
+	internal static class Theme
+	{
+		// --- Paleta base ---
+		public static readonly Color Fondo = Color.FromArgb(246, 244, 251);
+		public static readonly Color Panel = Color.FromArgb(255, 255, 255);
+		public static readonly Color Acento = Color.FromArgb(109, 40, 217);
+		public static readonly Color AcentoHover = Color.FromArgb(124, 58, 237);
+		public static readonly Color Texto = Color.FromArgb(26, 21, 38);
+		public static readonly Color Rejilla = Color.FromArgb(216, 212, 230);
+
+		// --- Colores semánticos ---
+		public static readonly Color Peligro = Color.FromArgb(220, 38, 38);
+		public static readonly Color PeligroHover = Color.FromArgb(185, 28, 28);
+		public static readonly Color Advertencia = Color.FromArgb(217, 119, 6);
+		public static readonly Color Exito = Color.FromArgb(5, 150, 105);
+		public static readonly Color Neutro = Color.FromArgb(233, 230, 242);
+		public static readonly Color FilaAlterna = Color.FromArgb(250, 249, 253);
+
+		// --- Tipografía ---
+		public const string Fuente = "Segoe UI";
+
+		private static Icon _ico;
+
+		public static void Apply(Form f)
+		{
+			Apply(f, false);
+		}
+
+		public static void Apply(Form f, bool limpiarImagenes)
+		{
+			try
+			{
+				f.BackColor = Fondo;
+				f.ForeColor = Texto;
+				f.BackgroundImage = null;
+				f.Font = Reemplazar(f.Font);
+				if (_ico == null)
+				{
+					try { _ico = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+				}
+				if (_ico != null) { f.Icon = _ico; }
+				foreach (Control c in f.Controls) { Aplicar(c, 0, limpiarImagenes); }
+			}
+			catch { }
+		}
+
+		// Cambia la familia a Segoe UI conservando tamaño y estilo. No toca fuentes de icono.
+		private static Font Reemplazar(Font actual)
+		{
+			try
+			{
+				if (actual != null && actual.FontFamily.Name == "Microsoft Sans Serif")
+				{
+					return new Font(Fuente, actual.Size, actual.Style, actual.Unit);
+				}
+			}
+			catch { }
+			return actual;
+		}
+
+		private static bool EsDestructivo(Control c)
+		{
+			string s = ((c.Name ?? string.Empty) + " " + (c.Text ?? string.Empty)).ToLowerInvariant();
+			return s.Contains("elimin") || s.Contains("borrar") || s.Contains("refoli");
+		}
+
+		private static bool EsSecundario(Control c)
+		{
+			string s = (c.Text ?? string.Empty).ToLowerInvariant();
+			return s.Contains("cancel") || s.Contains("cerrar") || s.Contains("regresar") || s.Contains("volver");
+		}
+
+		private static void Aplicar(Control c, int nivel, bool limpiar)
+		{
+			try
+			{
+				c.Font = Reemplazar(c.Font);
+
+				if (c is PictureBox)
+				{
+					if (limpiar) { ((PictureBox)c).Image = null; }
+					if (nivel <= 3) { c.BackColor = Panel; }
+					return;
+				}
+				if (c is MenuStrip || c is ToolStrip)
+				{
+					c.BackColor = Panel;
+					c.ForeColor = Texto;
+					return;
+				}
+				if (c is Label || c is CheckBox || c is RadioButton || c is LinkLabel)
+				{
+					c.ForeColor = Texto;
+					try { c.BackColor = Color.Transparent; } catch { }
+				}
+				else if (c is TextBox || c is ComboBox || c is MaskedTextBox || c is NumericUpDown || c is ListBox || c is CheckedListBox)
+				{
+					c.BackColor = Color.White;
+					c.ForeColor = Texto;
+				}
+				else if (c is DataGridView)
+				{
+					DataGridView d = (DataGridView)c;
+					d.BackgroundColor = Color.White;
+					d.GridColor = Rejilla;
+					d.BorderStyle = BorderStyle.None;
+					d.EnableHeadersVisualStyles = false;
+					d.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+					d.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+					d.DefaultCellStyle.BackColor = Color.White;
+					d.DefaultCellStyle.ForeColor = Texto;
+					d.DefaultCellStyle.SelectionBackColor = Acento;
+					d.DefaultCellStyle.SelectionForeColor = Color.White;
+					d.DefaultCellStyle.Padding = new Padding(4, 2, 4, 2);
+					d.AlternatingRowsDefaultCellStyle.BackColor = FilaAlterna;
+					d.ColumnHeadersDefaultCellStyle.BackColor = Acento;
+					d.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+					d.ColumnHeadersDefaultCellStyle.Font = new Font(Fuente, 9.75f, FontStyle.Bold);
+					try { d.ColumnHeadersHeight = 30; } catch { }
+					try { d.RowTemplate.Height = 26; } catch { }
+					d.RowHeadersVisible = false;
+				}
+				else if (c is Panel || c is GroupBox || c is TabControl || c is TabPage)
+				{
+					if (nivel <= 3) { c.BackColor = Panel; }
+				}
+				else if (c is Button)
+				{
+					Button btn = (Button)c;
+					if (btn.Image == null)
+					{
+						btn.FlatStyle = FlatStyle.Flat;
+						btn.FlatAppearance.BorderSize = 0;
+						btn.Cursor = Cursors.Hand;
+						if (EsDestructivo(btn))
+						{
+							btn.BackColor = Peligro;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = PeligroHover;
+						}
+						else if (EsSecundario(btn))
+						{
+							btn.BackColor = Neutro;
+							btn.ForeColor = Texto;
+							btn.FlatAppearance.MouseOverBackColor = Rejilla;
+						}
+						else
+						{
+							btn.BackColor = Acento;
+							btn.ForeColor = Color.White;
+							btn.FlatAppearance.MouseOverBackColor = AcentoHover;
+						}
+					}
+				}
+				foreach (Control hijo in c.Controls) { Aplicar(hijo, nivel + 1, limpiar); }
+			}
+			catch { }
+		}
+	}
+}

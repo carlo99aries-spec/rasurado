@@ -1,0 +1,22 @@
+# Artefactos de compilación .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+.vs/
+
+# Logs locales del módulo
+trace.log
+error.log
+
+# Archivos de configuración de cliente (CONTIENEN CREDENCIALES — nunca versionar)
+d_*.txt
+
+# Secretos del panel de licencias
+*.pem
+!src/PanelLicencias/lic_public.pem
+
+# SO
+Thumbs.db
+desktop.ini

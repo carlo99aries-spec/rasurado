@@ -1,0 +1,24 @@
+MANTENIMIENTO V — PAQUETE DE CÓDIGO FUENTE Y DOCUMENTACIÓN
+=========================================================
+
+Versión: 2.5.6
+Fecha: 05/11/2026
+
+CONTENIDO
+---------
+- src/ModuloAdicional: código fuente completo del módulo (C# / WinForms).
+- src/PanelLicencias: panel web de licencias (Flask) + llave pública RSA + unit systemd saneado.
+- bin/: ejecutable compilado v2.5.6.
+- docs/: documentación técnica (leer README.md y REVISION-SENIOR.md).
+
+ADVERTENCIA
+-----------
+Este paquete NO incluye secretos: ni llaves privadas, ni certificados privados,
+ni contraseñas, ni archivos d_*.txt de clientes.
+
+PARA EMPEZAR
+------------
+1. Leer docs/README.md.
+2. Leer docs/ARQUITECTURA.md y docs/LICENCIAMIENTO.md.
+3. Compilar según docs/COMPILACION-Y-DESPLIEGUE.md.
+4. Revisar riesgos y recomendaciones en docs/REVISION-SENIOR.md.

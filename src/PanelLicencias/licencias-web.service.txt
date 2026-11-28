@@ -1,0 +1,17 @@
+[Unit]
+Description=Panel de licencias
+After=network.target mariadb.service
+
+[Service]
+WorkingDirectory=/opt/licencias
+Environment=DB_HOST=127.0.0.1
+Environment=DB_USER=panel_app
+Environment=DB_PASS=***REDACTED***
+Environment=DB_NAME=modlic_priv
+Environment=SECRET_KEY=17474744db58539f38bbe5227c8f4dae9f1311ad7bb41a14c9b024799d38ece2
+ExecStart=/opt/licencias/venv/bin/gunicorn -w 2 -b 0.0.0.0:8443 --certfile=/opt/licencias/cert.pem --keyfile=/opt/licencias/key.pem app:app
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
