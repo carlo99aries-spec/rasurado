@@ -28,6 +28,45 @@ namespace ModuloAdicional
 			this.InitializeComponent();
 			Theme.Apply(this, true);
 			this.Text = "MantenimientoV";
+			// --- Rediseño moderno (modo oscuro) ---
+			try
+			{
+				this.StartPosition = FormStartPosition.CenterScreen;
+				this.ClientSize = new System.Drawing.Size(760, 470);
+				this.Panel1.Height = 78;
+				this.Label1.AutoSize = true;
+				this.Label1.Text = "Seleccionar empresa";
+				this.Label1.Font = new System.Drawing.Font(Theme.Fuente, 17f, System.Drawing.FontStyle.Bold);
+				this.Label1.ForeColor = Theme.Texto;
+				this.Label1.Location = new System.Drawing.Point(24, 16);
+				System.Windows.Forms.Label sub = new System.Windows.Forms.Label();
+				sub.Text = "Elige una configuración para continuar";
+				sub.AutoSize = true;
+				sub.ForeColor = Theme.Muted;
+				sub.BackColor = System.Drawing.Color.Transparent;
+				sub.Font = new System.Drawing.Font(Theme.Fuente, 9.75f);
+				sub.Location = new System.Drawing.Point(26, 47);
+				this.Panel1.Controls.Add(sub); sub.BringToFront();
+				System.Windows.Forms.Label vacio = new System.Windows.Forms.Label();
+				vacio.Text = "No hay empresas configuradas.\r\nUsa \u201CNueva empresa\u201D para agregar una.";
+				vacio.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+				vacio.ForeColor = Theme.Muted;
+				vacio.BackColor = System.Drawing.Color.Transparent;
+				vacio.Font = new System.Drawing.Font(Theme.Fuente, 11.25f);
+				vacio.Dock = System.Windows.Forms.DockStyle.Fill;
+				this.Panel3.Controls.Add(vacio); vacio.BringToFront();
+				this.Button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+				this.Button4.FlatAppearance.BorderSize = 0;
+				this.Button4.BackColor = Theme.Peligro;
+				this.Button4.ForeColor = System.Drawing.Color.White;
+				this.Button4.FlatAppearance.MouseOverBackColor = Theme.PeligroHover;
+				System.Action refrescar = delegate { try { vacio.Visible = (this.dgvnotas.Rows.Count == 0); } catch { } };
+				this.dgvnotas.RowsAdded += delegate { refrescar(); };
+				this.dgvnotas.RowsRemoved += delegate { refrescar(); };
+				this.Shown += delegate { refrescar(); };
+				refrescar();
+			}
+			catch { }
 		}
 
 		// Token: 0x170001FE RID: 510
