@@ -44,14 +44,16 @@ Leyenda: ✅ hecho · 🔧 en progreso · ⬜ pendiente
 ## Fase 6 — Pase por pantallas restantes ⬜
 *Trabajo manual por formulario: alineación a rejilla de 8px, foco inicial, textos y estados vacíos. Se hace por grupos, commit+push por grupo.*
 
-### 6.1 Operaciones sobre tickets/productos ⬜
-- ⬜ `frmEditarTurnos` (Editar turnos)
-- ⬜ `frmEliminarProducto` (Eliminar productos) — confirmación con conteo
-- ⬜ `frmEliminar1Producto` (Reemplazar un producto)
-- ⬜ `FrmRemplazarProductos` (Sustituir productos) — confirmación con conteo
-- ⬜ `frmImprimir_Tickets` (Imprimir tickets)
-- ⬜ `frmEditarTicketvb` (Editar ticket)
-- ⬜ Revisar duplicado `FrmModificarTicket` vs `FormModificarTicket` (unificar o retirar)
+### 6.1 Operaciones sobre tickets/productos ✅
+- ✅ `frmEliminarProducto` (Eliminar productos) — confirmación con conteo + período + irreversibilidad
+- ✅ `frmEliminar1Producto` (Reemplazar un producto) — confirmación con conteo
+- ✅ `FrmRemplazarProductos` (Sustituir productos) — confirmación con conteo (columna `Modificar`)
+- ✅ `frmEditarTurnos` (Editar turnos) — texto pulido
+- ✅ `frmImprimir_Tickets` (Imprimir tickets) — acentos/erratas corregidas
+- ✅ `frmEditarTicketvb` (Editar ticket) — acentos/erratas y tono corregidos
+- ⚠️ `FrmModificarTicket`: confirmado **código muerto** (nunca se abre; `main` usa `FormModificarTicket`).
+  No se borra aún porque está enganchado al factory autogenerado `My/MyProject.cs`.
+  Retirar en una pasada de limpieza dedicada (quitar 3 archivos + entradas en `.csproj` + miembros en `MyProject.cs`).
 
 ### 6.2 Catálogos y formas de pago ⬜
 - ⬜ `frmProductos` (Productos)
