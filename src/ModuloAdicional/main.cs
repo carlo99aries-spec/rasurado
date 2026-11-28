@@ -602,9 +602,13 @@ namespace ModuloAdicional
 			{
 				this.PanelContenedorForms.Controls.RemoveAt(0);
 			}
+			try { this.PanelContenedorForms.AutoScroll = true; } catch { }
 			Form form = Formhijo as Form;
 			form.TopLevel = false;
 			form.FormBorderStyle = FormBorderStyle.None;
+			// Tamaño mínimo = diseño del formulario: con Dock=Fill no se encoge por
+			// debajo, así el contenedor muestra scroll en vez de recortar el contenido.
+			try { form.MinimumSize = form.Size; } catch { }
 			form.Dock = DockStyle.Fill;
 			this.PanelContenedorForms.Controls.Add(form);
 			this.PanelContenedorForms.Tag = form;
